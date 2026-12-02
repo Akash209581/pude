@@ -139,29 +139,45 @@ async function migrate() {
       'SELECT 1 FROM calendar_seed_runs WHERE seed_key = $1',
       ['academic_calendar_2026_ii_sem'],
     );
-    if (seedCheck.rowCount === 0) {
-      for (const item of academicCalendar2026II) {
-        await client.query(
-          `INSERT INTO calendar_events (
-            event_name, event_type, from_date, to_date, venue, coordinator_name, description, status
-          )
-          SELECT $1, $2, $3::date, $4::date, $5, $6, $7, $8
-          WHERE NOT EXISTS (
-            SELECT 1 FROM calendar_events
-            WHERE LOWER(event_name) = LOWER($1) AND from_date = $3::date
-          )`,
-          [
-            item.event_name,
-            item.event_type || null,
-            item.from_date,
-            item.to_date || null,
-            item.venue || null,
-            item.coordinator_name || null,
-            item.description || null,
-            item.status || 'scheduled',
-          ],
-        );
-      }
+    if (seedCheck.rowCount === 0 && academicCalendar2026II.length > 0) {
+      await client.query(
+        `INSERT INTO calendar_events (
+          event_name, event_type, from_date, to_date, venue, coordinator_name, description, status
+        )
+        SELECT
+          v.event_name,
+          v.event_type,
+          v.from_date,
+          v.to_date,
+          v.venue,
+          v.coordinator_name,
+          v.description,
+          v.status
+        FROM UNNEST(
+          $1::text[],
+          $2::varchar[],
+          $3::date[],
+          $4::date[],
+          $5::varchar[],
+          $6::varchar[],
+          $7::text[],
+          $8::varchar[]
+        ) AS v(event_name, event_type, from_date, to_date, venue, coordinator_name, description, status)
+        WHERE NOT EXISTS (
+          SELECT 1 FROM calendar_events ce
+          WHERE LOWER(ce.event_name) = LOWER(v.event_name) AND ce.from_date = v.from_date
+        )`,
+        [
+          academicCalendar2026II.map((i) => i.event_name),
+          academicCalendar2026II.map((i) => i.event_type || null),
+          academicCalendar2026II.map((i) => i.from_date),
+          academicCalendar2026II.map((i) => i.to_date || null),
+          academicCalendar2026II.map((i) => i.venue || null),
+          academicCalendar2026II.map((i) => i.coordinator_name || null),
+          academicCalendar2026II.map((i) => i.description || null),
+          academicCalendar2026II.map((i) => i.status || 'scheduled'),
+        ],
+      );
       await client.query(
         'INSERT INTO calendar_seed_runs (seed_key) VALUES ($1) ON CONFLICT DO NOTHING',
         ['academic_calendar_2026_ii_sem'],
