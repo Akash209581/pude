@@ -9,8 +9,8 @@ import {
   Clock,
   Download,
   Edit3,
-  ExternalLink,
   FileSpreadsheet,
+  FileText,
   List,
   LayoutGrid,
   MapPin,
@@ -23,6 +23,7 @@ import {
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import api from '../services/api.js'
+import InlineReportViewerModal from './InlineReportViewerModal.jsx'
 import {
   MONTH_NAMES,
   STATUS_STYLES,
@@ -66,9 +67,11 @@ function EventsCalendarWorkspace({
   events = [],
   onEventsUpdated,
   isAdmin = false,
+  isPublic = false,
   initialYear,
   initialMonth,
   initialSelectedDate = null,
+  autoOpenReportId = null,
   isFullScreenModal = false,
   onClose,
 }) {
@@ -82,6 +85,7 @@ function EventsCalendarWorkspace({
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [uploadingReportId, setUploadingReportId] = useState(null)
+  const [viewerEvent, setViewerEvent] = useState(null)
 
   // Admin Modals
   const [showEventForm, setShowEventForm] = useState(false)
@@ -100,13 +104,21 @@ function EventsCalendarWorkspace({
     if (initialSelectedDate) setSelectedDate(initialSelectedDate)
   }, [initialYear, initialMonth, initialSelectedDate])
 
+  useEffect(() => {
+    if (!autoOpenReportId || !events.length) return
+    const target = events.find((ev) => ev.id === autoOpenReportId)
+    if (target && getReportUrl(target)) {
+      setViewerEvent(target)
+    }
+  }, [autoOpenReportId, events])
+
   const openUploadedReport = (ev) => {
     const url = getReportUrl(ev)
     if (!url) {
       toast.error('No uploaded report found for this event yet.')
       return false
     }
-    window.open(url, '_blank', 'noopener,noreferrer')
+    setViewerEvent(ev)
     return true
   }
 
@@ -132,7 +144,9 @@ function EventsCalendarWorkspace({
     if (!isFullScreenModal || !onClose) return
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        if (showEventForm) {
+        if (viewerEvent) {
+          setViewerEvent(null)
+        } else if (showEventForm) {
           setShowEventForm(false)
         } else if (showUploadModal) {
           setShowUploadModal(false)
@@ -143,7 +157,7 @@ function EventsCalendarWorkspace({
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isFullScreenModal, onClose, showEventForm, showUploadModal])
+  }, [isFullScreenModal, onClose, viewerEvent, showEventForm, showUploadModal])
 
   // Filter events by search term and status filter
   const filteredEvents = useMemo(() => {
@@ -798,15 +812,14 @@ function EventsCalendarWorkspace({
                         {(effStatus === 'completed' || getReportUrl(ev)) && (
                           <div className="flex flex-wrap gap-2">
                             {getReportUrl(ev) ? (
-                              <a
-                                href={getReportUrl(ev)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white shadow-sm transition"
+                              <button
+                                type="button"
+                                onClick={() => openUploadedReport(ev)}
+                                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white shadow-sm transition cursor-pointer"
                               >
-                                <ExternalLink size={14} />
-                                <span>Open Uploaded Report</span>
-                              </a>
+                                <FileText size={14} />
+                                <span>View Uploaded Report</span>
+                              </button>
                             ) : (
                               <span className="text-[11px] font-semibold text-slate-400 italic py-1">
                                 No report uploaded yet
@@ -966,15 +979,14 @@ function EventsCalendarWorkspace({
                                   {st.shortLabel}
                                 </span>
                                 {getReportUrl(ev) && (
-                                  <a
-                                    href={getReportUrl(ev)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white shadow-2xs transition"
+                                  <button
+                                    type="button"
+                                    onClick={() => openUploadedReport(ev)}
+                                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white shadow-2xs transition cursor-pointer"
                                   >
-                                    <ExternalLink size={12} />
-                                    <span>Open Report</span>
-                                  </a>
+                                    <FileText size={12} />
+                                    <span>View Report</span>
+                                  </button>
                                 )}
                               </div>
                             </td>
@@ -1255,6 +1267,13 @@ function EventsCalendarWorkspace({
           </div>
         </div>
       )}
+
+      {/* In-App Document Report Viewer */}
+      <InlineReportViewerModal
+        event={viewerEvent}
+        isPublic={isPublic}
+        onClose={() => setViewerEvent(null)}
+      />
     </div>
   )
 }

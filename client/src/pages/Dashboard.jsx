@@ -561,7 +561,7 @@ function Dashboard({ isPublic = false }) {
   const [selectedStat, setSelectedStat] = useState('')
   const [selectedSubFilter, setSelectedSubFilter] = useState(null)
   const [calendarModalOpen, setCalendarModalOpen] = useState(false)
-  const [calendarInit, setCalendarInit] = useState({ year: null, month: null, dateStr: null })
+  const [calendarInit, setCalendarInit] = useState({ year: null, month: null, dateStr: null, autoOpenReportId: null })
   const [dark, setDark] = useState(() => localStorage.getItem('cse_theme') === 'dark')
   const [isDarkTheme, setIsDarkTheme] = useState(() => document.documentElement.classList.contains('dark'))
 
@@ -942,8 +942,8 @@ function Dashboard({ isPublic = false }) {
         <motion.div variants={itemVariants} className="flex flex-col">
           <EventsCalendarWidget
             events={calendarEvents}
-            onOpenFullScreen={({ year, month, dateStr }) => {
-              setCalendarInit({ year, month, dateStr })
+            onOpenFullScreen={({ year, month, dateStr, autoOpenReportId }) => {
+              setCalendarInit({ year, month, dateStr, autoOpenReportId: autoOpenReportId || null })
               setCalendarModalOpen(true)
             }}
           />
@@ -1247,9 +1247,11 @@ function Dashboard({ isPublic = false }) {
             events={calendarEvents}
             onEventsUpdated={refreshCalendarEvents}
             isAdmin={!isPublic && user?.role === 'admin'}
+            isPublic={isPublic}
             initialYear={calendarInit.year}
             initialMonth={calendarInit.month}
             initialSelectedDate={calendarInit.dateStr}
+            autoOpenReportId={calendarInit.autoOpenReportId}
           />
         )}
       </AnimatePresence>

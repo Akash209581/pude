@@ -8,9 +8,11 @@ function FullScreenEventsCalendar({
   events,
   onEventsUpdated,
   isAdmin = false,
+  isPublic = false,
   initialYear,
   initialMonth,
   initialSelectedDate,
+  autoOpenReportId = null,
 }) {
   if (!isOpen) return null
 
@@ -33,9 +35,11 @@ function FullScreenEventsCalendar({
           events={events}
           onEventsUpdated={onEventsUpdated}
           isAdmin={isAdmin}
+          isPublic={isPublic}
           initialYear={initialYear}
           initialMonth={initialMonth}
           initialSelectedDate={initialSelectedDate}
+          autoOpenReportId={autoOpenReportId}
           isFullScreenModal={true}
           onClose={onClose}
         />

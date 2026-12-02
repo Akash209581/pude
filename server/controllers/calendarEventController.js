@@ -2,7 +2,19 @@ const fs = require('fs');
 const path = require('path');
 const calendarEvents = require('../models/calendarEventModel');
 const { parseCalendarExcel } = require('../utils/calendarExcelParser');
+const { parseDocxBlocks } = require('../utils/docxPreview');
 const { UPLOADS_DIR } = require('../middleware/upload');
+
+function resolveReportFile(dbPath) {
+  if (!dbPath || typeof dbPath !== 'string') return null;
+  const filename = path.basename(dbPath);
+  if (!filename) return null;
+  const targetPath = path.resolve(UPLOADS_DIR, filename);
+  const uploadsResolved = path.resolve(UPLOADS_DIR);
+  if (!targetPath.startsWith(uploadsResolved + path.sep)) return null;
+  if (!fs.existsSync(targetPath)) return null;
+  return { targetPath, filename, ext: path.extname(filename).toLowerCase() };
+}
 
 function deleteCalendarReportFile(dbPath) {
   if (!dbPath || typeof dbPath !== 'string') return;
@@ -169,6 +181,77 @@ async function remove(req, res, next) {
   }
 }
 
+async function previewReport(req, res, next) {
+  try {
+    const id = parseInt(req.params.id, 10);
+    const existing = await calendarEvents.findById(id);
+    if (!existing) {
+      return res.status(404).json({ message: 'Calendar event not found.' });
+    }
+    if (!existing.one_page_report) {
+      return res.status(404).json({ message: 'No report uploaded for this event.' });
+    }
+
+    const resolved = resolveReportFile(existing.one_page_report);
+    if (!resolved) {
+      return res.status(404).json({ message: 'Uploaded report file not found on server.' });
+    }
+
+    const { targetPath, filename, ext } = resolved;
+    if (ext === '.docx') {
+      const blocks = parseDocxBlocks(targetPath);
+      return res.json({ kind: 'docx', filename, blocks });
+    }
+    if (['.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp'].includes(ext)) {
+      return res.json({ kind: 'image', filename });
+    }
+    if (ext === '.pdf') {
+      return res.json({ kind: 'pdf', filename });
+    }
+
+    return res.json({ kind: 'other', filename });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+async function serveReportFile(req, res, next) {
+  try {
+    const id = parseInt(req.params.id, 10);
+    const existing = await calendarEvents.findById(id);
+    if (!existing) {
+      return res.status(404).json({ message: 'Calendar event not found.' });
+    }
+    if (!existing.one_page_report) {
+      return res.status(404).json({ message: 'No report uploaded for this event.' });
+    }
+
+    const resolved = resolveReportFile(existing.one_page_report);
+    if (!resolved) {
+      return res.status(404).json({ message: 'Uploaded report file not found on server.' });
+    }
+
+    const { targetPath, filename, ext } = resolved;
+    const mimeMap = {
+      '.pdf': 'application/pdf',
+      '.png': 'image/png',
+      '.jpg': 'image/jpeg',
+      '.jpeg': 'image/jpeg',
+      '.gif': 'image/gif',
+      '.webp': 'image/webp',
+      '.bmp': 'image/bmp',
+      '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    };
+
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Type', mimeMap[ext] || 'application/octet-stream');
+    res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
+    return res.sendFile(targetPath);
+  } catch (error) {
+    return next(error);
+  }
+}
+
 module.exports = {
   list,
   create,
@@ -176,5 +259,7 @@ module.exports = {
   update,
   updateStatus,
   attachReport,
+  previewReport,
+  serveReportFile,
   remove,
 };

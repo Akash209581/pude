@@ -58,6 +58,8 @@ apiRouter.use('/api/public', dashboardRoutes);
 apiRouter.get('/api/public/publications', publicationController.list);
 apiRouter.get('/api/public/events', eventController.list);
 apiRouter.get('/api/public/calendar-events', calendarEventController.list);
+apiRouter.get('/api/public/calendar-events/:id/report-preview', calendarEventController.previewReport);
+apiRouter.get('/api/public/calendar-events/:id/report-file', calendarEventController.serveReportFile);
 apiRouter.get('/api/public/students', publicationController.listStudents);
 
 apiRouter.use('/api', authenticate, requireTaOrAdmin, dashboardRoutes);

@@ -145,20 +145,21 @@ function EventsCalendarWidget({ events = [], onOpenFullScreen }) {
                 title={tooltipText}
                 onClick={(e) => {
                   e.stopPropagation()
+                  const [y, m] = cell.dateStr.split('-').map(Number)
+                  let autoOpenReportId = null
                   if (boxStatus === 'completed') {
                     const completedWithReport = dayEvents.filter(
                       (ev) => getEffectiveEventStatus(ev, todayStr) === 'completed' && getReportUrl(ev),
                     )
                     if (completedWithReport.length === 1) {
-                      window.open(getReportUrl(completedWithReport[0]), '_blank', 'noopener,noreferrer')
-                      return
+                      autoOpenReportId = completedWithReport[0].id
                     }
                   }
-                  const [y, m] = cell.dateStr.split('-').map(Number)
                   onOpenFullScreen?.({
                     year: y,
                     month: m - 1,
                     dateStr: cell.dateStr,
+                    autoOpenReportId,
                   })
                 }}
                 className={`relative h-8 rounded-md border text-[11px] font-bold flex flex-col items-center justify-center transition ${
