@@ -2,7 +2,6 @@ const fs = require('fs');
 const path = require('path');
 const calendarEvents = require('../models/calendarEventModel');
 const { parseCalendarExcel } = require('../utils/calendarExcelParser');
-const { parseDocxBlocks } = require('../utils/docxPreview');
 const { UPLOADS_DIR } = require('../middleware/upload');
 
 function resolveReportFile(dbPath) {
@@ -197,10 +196,9 @@ async function previewReport(req, res, next) {
       return res.status(404).json({ message: 'Uploaded report file not found on server.' });
     }
 
-    const { targetPath, filename, ext } = resolved;
+    const { filename, ext } = resolved;
     if (ext === '.docx') {
-      const blocks = parseDocxBlocks(targetPath);
-      return res.json({ kind: 'docx', filename, blocks });
+      return res.json({ kind: 'docx', filename });
     }
     if (['.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp'].includes(ext)) {
       return res.json({ kind: 'image', filename });

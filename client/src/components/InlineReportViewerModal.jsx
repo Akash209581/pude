@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Download, FileText, Loader2, X } from 'lucide-react'
+import { renderAsync } from 'docx-preview'
 import api from '../services/api.js'
 import { apiOrigin, formatDocPath } from '../utils/calendarUtils.js'
 
@@ -9,6 +10,8 @@ function InlineReportViewerModal({ event, isPublic = false, onClose }) {
   const [error, setError] = useState('')
   const [preview, setPreview] = useState(null)
   const [blobUrl, setBlobUrl] = useState('')
+  const [docxBlob, setDocxBlob] = useState(null)
+  const docxContainerRef = useRef(null)
 
   useEffect(() => {
     if (!event?.id) return undefined
@@ -19,23 +22,42 @@ function InlineReportViewerModal({ event, isPublic = false, onClose }) {
     setError('')
     setPreview(null)
     setBlobUrl('')
+    setDocxBlob(null)
 
     const prefix = isPublic ? '/public' : ''
 
     ;(async () => {
       try {
-        const { data } = await api.get(`${prefix}/calendar-events/${event.id}/report-preview`)
-        if (!active) return
-        setPreview(data)
-
-        if (data.kind === 'pdf' || data.kind === 'image') {
-          const fileRes = await api.get(`${prefix}/calendar-events/${event.id}/report-file`, {
+        const [metaRes, fileRes] = await Promise.all([
+          api.get(`${prefix}/calendar-events/${event.id}/report-preview`),
+          api.get(`${prefix}/calendar-events/${event.id}/report-file`, {
             responseType: 'blob',
+          }),
+        ])
+        if (!active) return
+
+        const meta = metaRes.data
+        setPreview(meta)
+
+        if (meta.kind === 'docx') {
+          const typedBlob = new Blob([fileRes.data], {
+            type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
           })
-          if (!active) return
-          const mime = data.kind === 'pdf' ? 'application/pdf' : fileRes.data?.type || 'image/png'
-          const typedBlob = new Blob([fileRes.data], { type: mime })
           createdUrl = URL.createObjectURL(typedBlob)
+          setBlobUrl(createdUrl)
+          setDocxBlob(typedBlob)
+        } else if (meta.kind === 'pdf') {
+          const typedBlob = new Blob([fileRes.data], { type: 'application/pdf' })
+          createdUrl = URL.createObjectURL(typedBlob)
+          setBlobUrl(createdUrl)
+        } else if (meta.kind === 'image') {
+          const typedBlob = new Blob([fileRes.data], {
+            type: fileRes.data?.type || 'image/png',
+          })
+          createdUrl = URL.createObjectURL(typedBlob)
+          setBlobUrl(createdUrl)
+        } else {
+          createdUrl = URL.createObjectURL(fileRes.data)
           setBlobUrl(createdUrl)
         }
       } catch (err) {
@@ -51,6 +73,36 @@ function InlineReportViewerModal({ event, isPublic = false, onClose }) {
       if (createdUrl) URL.revokeObjectURL(createdUrl)
     }
   }, [event?.id, isPublic])
+
+  useEffect(() => {
+    if (!docxBlob || !docxContainerRef.current) return undefined
+    let cancelled = false
+    const container = docxContainerRef.current
+    container.innerHTML = ''
+
+    renderAsync(docxBlob, container, null, {
+      inWrapper: true,
+      ignoreWidth: false,
+      ignoreHeight: false,
+      ignoreFonts: false,
+      breakPages: true,
+      renderHeaders: true,
+      renderFooters: true,
+      renderFootnotes: true,
+      renderEndnotes: true,
+      useBase64URL: true,
+    }).catch((err) => {
+      if (!cancelled) {
+        console.error('DOCX render failed:', err)
+        setError('Could not render DOCX document preview.')
+      }
+    })
+
+    return () => {
+      cancelled = true
+      container.innerHTML = ''
+    }
+  }, [docxBlob])
 
   useEffect(() => {
     if (!event) return undefined
@@ -89,7 +141,7 @@ function InlineReportViewerModal({ event, isPublic = false, onClose }) {
                 {event.event_name}
               </h3>
               <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">
-                {preview?.filename || 'Uploaded Event Report'}
+                {preview?.filename || 'Uploaded One Page Report'}
               </p>
             </div>
           </div>
@@ -98,7 +150,7 @@ function InlineReportViewerModal({ event, isPublic = false, onClose }) {
             {downloadHref && (
               <a
                 href={downloadHref}
-                download={preview?.filename || 'event-report'}
+                download={preview?.filename || 'one-page-report'}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 transition"
               >
                 <Download size={14} />
@@ -118,17 +170,17 @@ function InlineReportViewerModal({ event, isPublic = false, onClose }) {
         </div>
 
         {/* Viewer Body */}
-        <div className="flex-1 overflow-hidden bg-slate-100 dark:bg-slate-950 p-2 sm:p-4 flex flex-col">
+        <div className="flex-1 overflow-hidden bg-slate-200/80 dark:bg-slate-950 p-2 sm:p-4 flex flex-col">
           {loading ? (
             <div className="flex-1 flex flex-col items-center justify-center gap-3 text-slate-500 dark:text-slate-400">
               <Loader2 size={28} className="animate-spin text-emerald-600" />
-              <p className="text-sm font-semibold">Loading report inside viewer...</p>
+              <p className="text-sm font-semibold">Loading uploaded report...</p>
             </div>
           ) : error ? (
             <div className="flex-1 flex flex-col items-center justify-center text-center p-6">
               <p className="text-base font-bold text-rose-600 dark:text-rose-400">{error}</p>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Make sure the report file has been uploaded for this event.
+                Make sure the One Page Report file has been uploaded for this event.
               </p>
             </div>
           ) : preview?.kind === 'pdf' && blobUrl ? (
@@ -146,46 +198,8 @@ function InlineReportViewerModal({ event, isPublic = false, onClose }) {
               />
             </div>
           ) : preview?.kind === 'docx' ? (
-            <div className="flex-1 overflow-y-auto custom-scrollbar">
-              <div className="max-w-4xl mx-auto bg-white text-slate-900 rounded-xl shadow-md border border-slate-200 p-6 sm:p-10 space-y-4">
-                {preview.blocks?.length === 0 ? (
-                  <p className="text-sm text-slate-500 italic">This DOCX file contains no readable text content.</p>
-                ) : (
-                  preview.blocks.map((block, idx) => {
-                    if (block.kind === 'heading') {
-                      return (
-                        <h4 key={idx} className="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-1.5 pt-2">
-                          {block.text}
-                        </h4>
-                      )
-                    }
-                    if (block.kind === 'table') {
-                      return (
-                        <div key={idx} className="overflow-x-auto my-3">
-                          <table className="w-full border-collapse border border-slate-300 text-xs sm:text-sm">
-                            <tbody>
-                              {block.rows.map((row, rIdx) => (
-                                <tr key={rIdx} className={rIdx === 0 ? 'bg-slate-100 font-bold' : 'even:bg-slate-50'}>
-                                  {row.map((cell, cIdx) => (
-                                    <td key={cIdx} className="border border-slate-300 px-3 py-2 align-top whitespace-pre-wrap break-words">
-                                      {cell}
-                                    </td>
-                                  ))}
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      )
-                    }
-                    return (
-                      <p key={idx} className="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap break-words">
-                        {block.text}
-                      </p>
-                    )
-                  })
-                )}
-              </div>
+            <div className="flex-1 overflow-auto custom-scrollbar rounded-xl">
+              <div ref={docxContainerRef} className="min-h-full" />
             </div>
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center text-center p-6 gap-3">
@@ -195,7 +209,7 @@ function InlineReportViewerModal({ event, isPublic = false, onClose }) {
               {downloadHref && (
                 <a
                   href={downloadHref}
-                  download={preview?.filename || 'event-report'}
+                  download={preview?.filename || 'one-page-report'}
                   className="btn-primary"
                 >
                   <Download size={15} /> Download File
