@@ -1,4 +1,5 @@
 const db = require('../config/db');
+const academicCalendar2026II = require('../utils/academicCalendar2026II.json');
 
 let ensurePromise = null;
 
@@ -45,6 +46,44 @@ function ensureTable() {
           END $$;
         `);
         await client.query('CREATE INDEX IF NOT EXISTS idx_calendar_events_from_date ON calendar_events(from_date)');
+        await client.query(`
+          CREATE TABLE IF NOT EXISTS calendar_seed_runs (
+            seed_key VARCHAR(120) PRIMARY KEY,
+            seeded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+          )
+        `);
+        const seedCheck = await client.query(
+          'SELECT 1 FROM calendar_seed_runs WHERE seed_key = $1',
+          ['academic_calendar_2026_ii_sem'],
+        );
+        if (seedCheck.rowCount === 0) {
+          for (const item of academicCalendar2026II) {
+            await client.query(
+              `INSERT INTO calendar_events (
+                event_name, event_type, from_date, to_date, venue, coordinator_name, description, status
+              )
+              SELECT $1, $2, $3::date, $4::date, $5, $6, $7, $8
+              WHERE NOT EXISTS (
+                SELECT 1 FROM calendar_events
+                WHERE LOWER(event_name) = LOWER($1) AND from_date = $3::date
+              )`,
+              [
+                item.event_name,
+                item.event_type || null,
+                item.from_date,
+                item.to_date || null,
+                item.venue || null,
+                item.coordinator_name || null,
+                item.description || null,
+                item.status || 'scheduled',
+              ],
+            );
+          }
+          await client.query(
+            'INSERT INTO calendar_seed_runs (seed_key) VALUES ($1) ON CONFLICT DO NOTHING',
+            ['academic_calendar_2026_ii_sem'],
+          );
+        }
         await client.query('COMMIT');
       } catch (err) {
         await client.query('ROLLBACK');

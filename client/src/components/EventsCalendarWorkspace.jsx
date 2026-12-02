@@ -394,8 +394,8 @@ function EventsCalendarWorkspace({
             </h2>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
               <span>{MONTH_NAMES[viewMonth]} {viewYear}: {monthSummary.total} events</span>
-              <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300">
-                <span className="w-2 h-2 rounded-full bg-amber-500" /> {monthSummary.scheduled} Upcoming
+              <span className="inline-flex items-center gap-1 text-orange-700 dark:text-orange-300">
+                <span className="w-2 h-2 rounded-full bg-orange-500" /> {monthSummary.scheduled} Upcoming
               </span>
               <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" /> {monthSummary.completed} Completed
@@ -517,7 +517,7 @@ function EventsCalendarWorkspace({
             className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="all">All Statuses</option>
-            <option value="scheduled">Yellow - Upcoming</option>
+            <option value="scheduled">Orange - Upcoming</option>
             <option value="completed">Green - Completed</option>
             <option value="not_conducted">Red - Not Conducted</option>
           </select>
@@ -560,9 +560,9 @@ function EventsCalendarWorkspace({
               {/* Color Legend Banner */}
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-bold">
                 <div className="flex flex-wrap items-center gap-4">
-                  <span className="inline-flex items-center gap-1.5 text-amber-800 dark:text-amber-300">
-                    <span className="w-3.5 h-3.5 rounded bg-amber-300 border border-amber-500" />
-                    Yellow: Before Event (Upcoming)
+                  <span className="inline-flex items-center gap-1.5 text-orange-800 dark:text-orange-300">
+                    <span className="w-3.5 h-3.5 rounded bg-orange-400 border border-orange-500" />
+                    Orange: Before Event (Upcoming)
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-emerald-800 dark:text-emerald-300">
                     <span className="w-3.5 h-3.5 rounded bg-emerald-300 border border-emerald-500" />
@@ -840,10 +840,10 @@ function EventsCalendarWorkspace({
                                 onClick={() => handleStatusChange(ev, 'scheduled')}
                                 className={`px-2 py-1.5 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
                                   ev.status === 'scheduled'
-                                    ? 'bg-amber-400 text-amber-950 border-amber-500 shadow-xs'
-                                    : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-800'
+                                    ? 'bg-orange-400 text-orange-950 border-orange-500 shadow-xs'
+                                    : 'bg-orange-50 text-orange-800 border-orange-200 hover:bg-orange-100 dark:bg-orange-950/30 dark:text-orange-300 dark:border-orange-800'
                                 }`}
-                                title="Yellow before event date, auto-turns Green once date is crossed"
+                                title="Orange before event date, auto-turns Green once date is crossed"
                               >
                                 Upcoming
                               </button>
@@ -1106,7 +1106,7 @@ function EventsCalendarWorkspace({
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
                   >
-                    <option value="scheduled">Scheduled (Yellow before date, Green after)</option>
+                    <option value="scheduled">Scheduled (Orange before date, Green after)</option>
                     <option value="completed">Completed (Green)</option>
                     <option value="not_conducted">Not Conducted (Red)</option>
                   </select>

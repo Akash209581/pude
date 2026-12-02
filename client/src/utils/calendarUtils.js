@@ -122,11 +122,11 @@ export const STATUS_STYLES = {
   scheduled: {
     label: 'Upcoming (Before Event)',
     shortLabel: 'Upcoming',
-    box: 'bg-amber-100 border-amber-400 text-amber-950 hover:bg-amber-200/80 dark:bg-amber-500/20 dark:border-amber-500/70 dark:text-amber-100 dark:hover:bg-amber-500/30',
-    miniBox: 'bg-amber-300/80 border-amber-500 text-amber-950 dark:bg-amber-500/35 dark:border-amber-400 dark:text-amber-100',
-    pill: 'bg-amber-200/90 border border-amber-400/80 text-amber-950 dark:bg-amber-500/25 dark:border-amber-500/50 dark:text-amber-100',
-    badge: 'bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/20 dark:text-amber-200 dark:border-amber-500/40',
-    dot: 'bg-amber-500',
+    box: 'bg-orange-100 border-orange-400 text-orange-950 hover:bg-orange-200/80 dark:bg-orange-500/20 dark:border-orange-500/70 dark:text-orange-100 dark:hover:bg-orange-500/30',
+    miniBox: 'bg-orange-400/85 border-orange-500 text-orange-950 dark:bg-orange-500/40 dark:border-orange-400 dark:text-orange-100',
+    pill: 'bg-orange-200/90 border border-orange-400/80 text-orange-950 dark:bg-orange-500/25 dark:border-orange-500/50 dark:text-orange-100',
+    badge: 'bg-orange-100 text-orange-900 border border-orange-300 dark:bg-orange-500/20 dark:text-orange-200 dark:border-orange-500/40',
+    dot: 'bg-orange-500',
   },
   completed: {
     label: 'Completed (Date Crossed)',

@@ -1,0 +1,1222 @@
+[
+  {
+    "event_name": "Intel AI Future Workspace: Train the Trainer Program (TTT)",
+    "event_type": "Department Event",
+    "from_date": "2026-12-07",
+    "to_date": "2026-12-10",
+    "venue": "CSE Department",
+    "coordinator_name": "Dr. G. Keerthi",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "CodeChef Contest",
+    "event_type": "CodeChef Contest",
+    "from_date": "2026-12-09",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Two-day IEEE-sponsored workshop on AI Driven Communication and Intelligent Networking Technology",
+    "event_type": "Department Event",
+    "from_date": "2026-12-10",
+    "to_date": "2026-12-11",
+    "venue": "CSE Department",
+    "coordinator_name": "Dr. J. Vijitha Ananthi",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Commencement of II Semester",
+    "event_type": "Department Event",
+    "from_date": "2026-12-11",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Student Interaction",
+    "event_type": "Event",
+    "from_date": "2026-12-12",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "HoD, Deputy HoD, Leads, Counsellors, BoSA",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2026-12-14",
+    "to_date": "2026-12-15",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: DesignX — D1 Inauguration, design basics, Canva",
+    "event_type": "Innovators Club",
+    "from_date": "2026-12-14",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D1 Inauguration, design basics, Canva",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: DesignX — D2 Canva posts and presentations",
+    "event_type": "Innovators Club",
+    "from_date": "2026-12-15",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D2 Canva posts and presentations",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "CodeChef Contest",
+    "event_type": "CodeChef Contest",
+    "from_date": "2026-12-16",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Cultural Event",
+    "event_type": "Cultural Club",
+    "from_date": "2026-12-16",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Kaveti Kiran Kumar (Cultural Club)",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: DesignX — D3 Adobe Express / Photoshop basics",
+    "event_type": "Innovators Club",
+    "from_date": "2026-12-16",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D3 Adobe Express / Photoshop basics",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: DesignX — D4 Illustrator basics, logo design",
+    "event_type": "Innovators Club",
+    "from_date": "2026-12-17",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D4 Illustrator basics, logo design",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: DesignX — D5 Branding project briefing, teams",
+    "event_type": "Innovators Club",
+    "from_date": "2026-12-18",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D5 Branding project briefing, teams",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Logic Puzzle Solving",
+    "event_type": "Competition",
+    "from_date": "2026-12-18",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Mihir Bhatt, Dr. M. Raja Rao",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: DesignX — D6 Build time with mentors (3:30 PM)",
+    "event_type": "Innovators Club",
+    "from_date": "2026-12-19",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D6 Build time with mentors (3:30 PM)",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "NSS Activity",
+    "event_type": "NSS Activity",
+    "from_date": "2026-12-19",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Akhil, Ms. Archana",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2026-12-21",
+    "to_date": "2026-12-22",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: DesignX Challenge",
+    "event_type": "Competition: Innovators Club",
+    "from_date": "2026-12-21",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Sk. Jani, Ms. J. Dayanika",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: CodeStorm-3 — D1 Inauguration, complexity, arrays, strings",
+    "event_type": "Coding Club",
+    "from_date": "2026-12-22",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D1 Inauguration, complexity, arrays, strings",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "CodeChef Contest",
+    "event_type": "CodeChef Contest",
+    "from_date": "2026-12-23",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: CodeStorm-3 — D2 Recursion, searching, sorting",
+    "event_type": "Coding Club",
+    "from_date": "2026-12-23",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D2 Recursion, searching, sorting",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: CodeStorm-3 — D3 Linked lists",
+    "event_type": "Coding Club",
+    "from_date": "2026-12-24",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D3 Linked lists",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: CodeStorm-3 — D4 Stacks and queues (3:30 PM)",
+    "event_type": "Coding Club",
+    "from_date": "2026-12-26",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D4 Stacks and queues (3:30 PM)",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: CodeStorm-3 — D6 Trees and BST",
+    "event_type": "Coding Club",
+    "from_date": "2026-12-28",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D6 Trees and BST",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2026-12-28",
+    "to_date": "2026-12-29",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "National Symposium on Quantum Computing, Applications and Algorithms",
+    "event_type": "Department Event",
+    "from_date": "2026-12-28",
+    "to_date": "2026-12-29",
+    "venue": "CSE Department",
+    "coordinator_name": "Dr. J. Veeranjaneyulu, Dr. T. R. Rajesh, Dr. O. Bhaskar, Dr. Md. Oqail Ahmad, Dr. Prashant Upadhyay",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: CodeStorm-3 Competition",
+    "event_type": "Competition: Coding Club",
+    "from_date": "2026-12-29",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. D. Kumar, Mr. Bramhanaidu",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Fix the Bug — Debugging contest",
+    "event_type": "Competition",
+    "from_date": "2027-01-02",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Dr. M. Sunil Babu, Dr. K. Ram Babu, Dr. M. Vijai Meyyapan",
+    "description": "Debugging contest",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "NSS Activity",
+    "event_type": "NSS Activity",
+    "from_date": "2027-01-02",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Akhil, Ms. Archana",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "CyberShield: Ethical Hacking Workshop and Beginner CTF",
+    "event_type": "Event",
+    "from_date": "2027-01-04",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Madugula Anil",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "English Comm. Club: Speak Up Week — D1 Inauguration, confidence, pronunciation",
+    "event_type": "English Comm. Club",
+    "from_date": "2027-01-04",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D1 Inauguration, confidence, pronunciation",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2027-01-04",
+    "to_date": "2027-01-05",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "English Comm. Club: Speak Up Week — D2 JAM and impromptu speaking",
+    "event_type": "English Comm. Club",
+    "from_date": "2027-01-05",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D2 JAM and impromptu speaking",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "CodeChef Contest",
+    "event_type": "CodeChef Contest",
+    "from_date": "2027-01-06",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Cultural Event",
+    "event_type": "Cultural Club",
+    "from_date": "2027-01-06",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Kaveti Kiran Kumar (Cultural Club)",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "English Comm. Club: Speak Up Week — D3 Group discussion techniques",
+    "event_type": "English Comm. Club",
+    "from_date": "2027-01-06",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D3 Group discussion techniques",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "English Comm. Club: Speak Up Week — D4 Emails, resume, LinkedIn",
+    "event_type": "English Comm. Club",
+    "from_date": "2027-01-07",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D4 Emails, resume, LinkedIn",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "English Comm. Club: Speak Up Week — D5 HR interview basics",
+    "event_type": "English Comm. Club",
+    "from_date": "2027-01-08",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D5 HR interview basics",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "FDP: ChipCraft, Architecture to Application",
+    "event_type": "Department Event",
+    "from_date": "2027-01-08",
+    "to_date": "2027-01-09",
+    "venue": "CSE Department",
+    "coordinator_name": "Mrs. M. Sumalatha",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "English Comm. Club: Speak Up Week — D6 Storytelling, debate, presentation",
+    "event_type": "English Comm. Club",
+    "from_date": "2027-01-09",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D6 Storytelling, debate, presentation",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "English Comm. Club: Speak Up Week — FINAL: JAM, GD, 3-min talk",
+    "event_type": "English Comm. Club",
+    "from_date": "2027-01-11",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "FINAL: JAM, GD, 3-min talk",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2027-01-11",
+    "to_date": "2027-01-12",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Reel Learning: 1-Minute Course Video",
+    "event_type": "Competition",
+    "from_date": "2027-01-11",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Ms. K. Jyoshna",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2027-01-18",
+    "to_date": "2027-01-19",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Prompt to Product: GenAI Workshop",
+    "event_type": "Event",
+    "from_date": "2027-01-18",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Dr. G. Balu Narasimha Rao, Dr. Gudipati Sravya, Mr. Mohan Venkateswara Rao",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "App Dev Club: AppForge — D1 Inauguration, no-code app (AppSheet / App Inventor)",
+    "event_type": "App Dev Club",
+    "from_date": "2027-01-19",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D1 Inauguration, no-code app (AppSheet / App Inventor)",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "App Dev Club: AppForge — D2 Dart basics, Flutter setup",
+    "event_type": "App Dev Club",
+    "from_date": "2027-01-20",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D2 Dart basics, Flutter setup",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "CodeChef Contest",
+    "event_type": "CodeChef Contest",
+    "from_date": "2027-01-20",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "App Dev Club: AppForge — D3 Widgets, layouts, stateful widgets",
+    "event_type": "App Dev Club",
+    "from_date": "2027-01-21",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D3 Widgets, layouts, stateful widgets",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "App Dev Club: AppForge — D4 Navigation, lists, forms",
+    "event_type": "App Dev Club",
+    "from_date": "2027-01-22",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D4 Navigation, lists, forms",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Open Source and Commit Streak League starts",
+    "event_type": "Competition",
+    "from_date": "2027-01-22",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Dr. Shyam Sunder Jannu Soloman, Dr. Shaik Reehana, Ms. Sk. Sajida Sultana",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "The Future of Cybersecurity",
+    "event_type": "Event",
+    "from_date": "2027-01-28",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Dr. Bh. Krishna Reddy",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Industry Interface Course",
+    "event_type": "Event",
+    "from_date": "2027-01-29",
+    "to_date": "2027-01-30",
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. K. Pavan Kumar",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "NSS Activity",
+    "event_type": "NSS Activity",
+    "from_date": "2027-01-30",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Akhil, Ms. Archana",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2027-02-01",
+    "to_date": "2027-02-02",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: Innovation & Robotics Championship",
+    "event_type": "Competition: Innovators Club",
+    "from_date": "2027-02-01",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Praveen Kumar Jangir",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: Mind Mettle — D2 Ratio, averages, profit and loss",
+    "event_type": "Innovators Club",
+    "from_date": "2027-02-02",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D2 Ratio, averages, profit and loss",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Quantum Leap: Qiskit Lab",
+    "event_type": "Event",
+    "from_date": "2027-02-02",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Sk. Sikindar, Mr. Sourav Mondal, Ms. K. Anusha",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "CodeChef Contest",
+    "event_type": "CodeChef Contest",
+    "from_date": "2027-02-03",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Cultural Event",
+    "event_type": "Cultural Club",
+    "from_date": "2027-02-03",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Kaveti Kiran Kumar (Cultural Club)",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: Mind Mettle — D3 Time and work, speed and distance",
+    "event_type": "Innovators Club",
+    "from_date": "2027-02-03",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D3 Time and work, speed and distance",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: Mind Mettle — D4 Permutations, combinations, probability",
+    "event_type": "Innovators Club",
+    "from_date": "2027-02-04",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D4 Permutations, combinations, probability",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Bot vs Bot on Crumble Arena Fight",
+    "event_type": "Competition",
+    "from_date": "2027-02-05",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Kousik Samanta",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Gaming Challenge: LUDOFORGE-3 — Team gaming and game-logic rounds",
+    "event_type": "Competition",
+    "from_date": "2027-02-05",
+    "to_date": "2027-02-06",
+    "venue": "CSE Department",
+    "coordinator_name": "ACM, Dr. Phanindra T.",
+    "description": "Team gaming and game-logic rounds",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: Mind Mettle — D5 Logical reasoning: series, coding-decoding",
+    "event_type": "Innovators Club",
+    "from_date": "2027-02-05",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D5 Logical reasoning: series, coding-decoding",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: Mind Mettle — D6 Seating, directions, puzzles (3:30 PM)",
+    "event_type": "Innovators Club",
+    "from_date": "2027-02-06",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D6 Seating, directions, puzzles (3:30 PM)",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Data Detective: Analytics and ML in a Half Day",
+    "event_type": "Event",
+    "from_date": "2027-02-08",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. P. Kiran Kumar Raja, Mr. T. Narasimha Rao, Mr. P. Venkata Rajulu",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2027-02-08",
+    "to_date": "2027-02-09",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: Mind Mettle — D8 Data interpretation, mock test",
+    "event_type": "Innovators Club",
+    "from_date": "2027-02-08",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D8 Data interpretation, mock test",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Innovators: Mind Mettle Competition",
+    "event_type": "Competition: Innovators Club",
+    "from_date": "2027-02-09",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Sk. Jani, Ms. J. Dayanika",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "CodeChef Contest",
+    "event_type": "CodeChef Contest",
+    "from_date": "2027-02-10",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Mahotsav",
+    "event_type": "Mahotsav",
+    "from_date": "2027-02-11",
+    "to_date": "2027-02-13",
+    "venue": "University Campus",
+    "coordinator_name": null,
+    "description": "Annual Cultural & Technical Fest (Semester II · 2026-27)",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Campus Data League starts",
+    "event_type": "Competition",
+    "from_date": "2027-02-15",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Y. Rama Mohan, Ms. R. Lalitha, Ms. Tanigundala Leelavathy",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2027-02-15",
+    "to_date": "2027-02-16",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: Hard Mode DSA — D2 Two pointers, sliding window, prefix sums",
+    "event_type": "Coding Club",
+    "from_date": "2027-02-16",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D2 Two pointers, sliding window, prefix sums",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "CodeChef Contest",
+    "event_type": "CodeChef Contest",
+    "from_date": "2027-02-17",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: Hard Mode DSA — D3 Hashing, binary search, sorting",
+    "event_type": "Coding Club",
+    "from_date": "2027-02-17",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D3 Hashing, binary search, sorting",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: Hard Mode DSA — D4 Monotonic stack, deque, heap",
+    "event_type": "Coding Club",
+    "from_date": "2027-02-18",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D4 Monotonic stack, deque, heap",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: Hard Mode DSA — D5 Recursion, backtracking",
+    "event_type": "Coding Club",
+    "from_date": "2027-02-19",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D5 Recursion, backtracking",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: Hard Mode DSA — D6 Mock contest 1 (90 min) (3:30 PM)",
+    "event_type": "Coding Club",
+    "from_date": "2027-02-20",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D6 Mock contest 1 (90 min) (3:30 PM)",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: Hard Mode DSA — D8 Trees and BST (LCA, views)",
+    "event_type": "Coding Club",
+    "from_date": "2027-02-22",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D8 Trees and BST (LCA, views)",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2027-02-22",
+    "to_date": "2027-02-23",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: Hard Mode DSA — D9 Graphs: BFS, DFS, Dijkstra",
+    "event_type": "Coding Club",
+    "from_date": "2027-02-23",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D9 Graphs: BFS, DFS, Dijkstra",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "CodeChef Contest",
+    "event_type": "CodeChef Contest",
+    "from_date": "2027-02-24",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Coding Club: CodeStorm-4",
+    "event_type": "Competition: Coding Club",
+    "from_date": "2027-02-24",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. D. Kumar, Mr. Bramhanaidu",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Smart Edge IoT Bootcamp, Day 1",
+    "event_type": "Event",
+    "from_date": "2027-02-25",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Dr. Bh. Krishna Reddy, Mr. D. Senthil, Ms. P. Anusha",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Smart Edge IoT Bootcamp, Day 2 — Prototype and pitch",
+    "event_type": "Event",
+    "from_date": "2027-02-26",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Dr. Bh. Krishna Reddy, Mr. D. Senthil, Ms. P. Anusha",
+    "description": "Prototype and pitch",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "NSS Activity",
+    "event_type": "NSS Activity",
+    "from_date": "2027-02-27",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Akhil, Ms. Archana",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2027-03-01",
+    "to_date": "2027-03-02",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Cultural Event",
+    "event_type": "Cultural Club",
+    "from_date": "2027-03-02",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Kaveti Kiran Kumar (Cultural Club)",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Cloud-Native in a Day",
+    "event_type": "Event",
+    "from_date": "2027-03-08",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Ms. N. Bhargavi, Mr. B. Krishna Kanth, Mr. Shashi Mani",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2027-03-08",
+    "to_date": "2027-03-09",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "The Query League",
+    "event_type": "Competition",
+    "from_date": "2027-03-11",
+    "to_date": "2027-03-12",
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Mihir Bhatt, Mr. Hitendra Singh, Mr. Swetabh Sinhku",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "NSS Activity",
+    "event_type": "NSS Activity",
+    "from_date": "2027-03-13",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Akhil, Ms. Archana",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "The Query League — (3:30 PM)",
+    "event_type": "Competition",
+    "from_date": "2027-03-13",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Mihir Bhatt, Mr. Hitendra Singh, Mr. Swetabh Sinhku",
+    "description": "(3:30 PM)",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "App Dev Club: Zero to Live — D7 Deploy backend (Render / Railway)",
+    "event_type": "App Dev Club",
+    "from_date": "2027-03-15",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D7 Deploy backend (Render / Railway)",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2027-03-15",
+    "to_date": "2027-03-16",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "App Dev Club: Zero to Live — D8 Deploy web app, GitHub Actions",
+    "event_type": "App Dev Club",
+    "from_date": "2027-03-16",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D8 Deploy web app, GitHub Actions",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Mock Test Competition",
+    "event_type": "Competition",
+    "from_date": "2027-03-16",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Vishal Jaiswal",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "App Dev Club: Zero to Live — D9 Release APK, Play Store process, quiz",
+    "event_type": "App Dev Club",
+    "from_date": "2027-03-17",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D9 Release APK, Play Store process, quiz",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "CodeChef Contest",
+    "event_type": "CodeChef Contest",
+    "from_date": "2027-03-17",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "App Dev Club: Zero to Live — D10 Mentor check, testing, security",
+    "event_type": "App Dev Club",
+    "from_date": "2027-03-18",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D10 Mentor check, testing, security",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Chain Reaction: Blockchain Build-a-thon",
+    "event_type": "Competition",
+    "from_date": "2027-03-18",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Lalu Naick Bhukya, Upalanchi Vara Lakshmi, Shaik Khadersha",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "App Dev Club: Zero to Live — D11 Dry-run demo, README, pitch",
+    "event_type": "App Dev Club",
+    "from_date": "2027-03-19",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D11 Dry-run demo, README, pitch",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Smart Things, Smarter Solutions: A Hands-on IoT Workshop",
+    "event_type": "Event",
+    "from_date": "2027-03-19",
+    "to_date": "2027-03-20",
+    "venue": "CSE Department",
+    "coordinator_name": "Dr. Prashant Upadhyay",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "App Dev Club: Zero to Live Application Development Competition — (3:30 PM)",
+    "event_type": "Competition: App Dev Club",
+    "from_date": "2027-03-20",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Dr. E. Deepak Chowdary, Mr. T. V. Vamsi Krishna, Mr. Kedharsha",
+    "description": "(3:30 PM)",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "English Comm. Club: Interview Ready — D1 Inauguration, placements, first impressions",
+    "event_type": "English Comm. Club",
+    "from_date": "2027-03-23",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D1 Inauguration, placements, first impressions",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2027-03-23",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Quiz Competition",
+    "event_type": "Competition",
+    "from_date": "2027-03-23",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Korrapati Christiana Rose Elizabeth, Mrs. Gopavarapu Prasanthi, Mr. Hitendra Singh",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "CodeChef Contest",
+    "event_type": "CodeChef Contest",
+    "from_date": "2027-03-24",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "English Comm. Club: Interview Ready — D2 Body language and voice",
+    "event_type": "English Comm. Club",
+    "from_date": "2027-03-24",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D2 Body language and voice",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "English Comm. Club: Interview Ready — D3 Self-introduction, HR questions",
+    "event_type": "English Comm. Club",
+    "from_date": "2027-03-25",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D3 Self-introduction, HR questions",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Hackathon",
+    "event_type": "Competition",
+    "from_date": "2027-03-25",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Swetabh Sinhku, Ms. Annam Durga Bhavani, Ms. Kollabathula Nimnagasri",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "English Comm. Club: Interview Ready — D4 GD for placements",
+    "event_type": "English Comm. Club",
+    "from_date": "2027-03-27",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D4 GD for placements",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "NSS Activity",
+    "event_type": "NSS Activity",
+    "from_date": "2027-03-27",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. Akhil, Ms. Archana",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "English Comm. Club: Interview Ready — D6 Resume, LinkedIn, video interview etiquette",
+    "event_type": "English Comm. Club",
+    "from_date": "2027-03-29",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D6 Resume, LinkedIn, video interview etiquette",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "GATE Training",
+    "event_type": "GATE Training",
+    "from_date": "2027-03-29",
+    "to_date": "2027-03-30",
+    "venue": "CSE Department",
+    "coordinator_name": "B. Jaiswal",
+    "description": "GATE Training for students",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "English Comm. Club: Interview Ready — D7 Projects, STAR method, tough questions",
+    "event_type": "English Comm. Club",
+    "from_date": "2027-03-30",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": "D7 Projects, STAR method, tough questions",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Technical Treasure Hunt — Clue hunt",
+    "event_type": "Competition",
+    "from_date": "2027-03-30",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": "Mr. P. Vamsi Krishna",
+    "description": "Clue hunt",
+    "status": "scheduled"
+  },
+  {
+    "event_name": "CodeChef Contest",
+    "event_type": "CodeChef Contest",
+    "from_date": "2027-03-31",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "Robot Programming Challenge",
+    "event_type": "Competition",
+    "from_date": "2027-03-31",
+    "to_date": "2027-04-02",
+    "venue": "CSE Department",
+    "coordinator_name": "Ms. Kagga Vyshnavi, Mr. Shaik Dehtaj, Ms. Nase Bandhike Akhilandeswari",
+    "description": null,
+    "status": "scheduled"
+  },
+  {
+    "event_name": "VCODE 2027",
+    "event_type": "Department FEST",
+    "from_date": "2027-04-03",
+    "to_date": null,
+    "venue": "CSE Department",
+    "coordinator_name": null,
+    "description": null,
+    "status": "scheduled"
+  }
+]

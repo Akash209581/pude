@@ -187,7 +187,7 @@ function EventsCalendarWidget({ events = [], onOpenFullScreen }) {
       <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold text-slate-500 dark:text-slate-400">
         <div className="flex items-center gap-2.5 flex-wrap">
           <span className="inline-flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-sm bg-amber-400 border border-amber-500" />
+            <span className="w-2.5 h-2.5 rounded-sm bg-orange-400 border border-orange-500" />
             Upcoming
           </span>
           <span className="inline-flex items-center gap-1">
