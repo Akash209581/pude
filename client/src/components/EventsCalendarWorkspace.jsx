@@ -9,8 +9,8 @@ import {
   Clock,
   Download,
   Edit3,
+  ExternalLink,
   FileSpreadsheet,
-  FileText,
   List,
   LayoutGrid,
   MapPin,
@@ -23,7 +23,6 @@ import {
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import api from '../services/api.js'
-import EventReportModal from './EventReportModal.jsx'
 import {
   MONTH_NAMES,
   STATUS_STYLES,
@@ -35,6 +34,7 @@ import {
   getEffectiveEventStatus,
   getEventsForDate,
   getLocalTodayStr,
+  getReportUrl,
   normalizeDateStr,
 } from '../utils/calendarUtils.js'
 
@@ -69,7 +69,6 @@ function EventsCalendarWorkspace({
   initialYear,
   initialMonth,
   initialSelectedDate = null,
-  autoOpenReport = false,
   isFullScreenModal = false,
   onClose,
 }) {
@@ -82,13 +81,7 @@ function EventsCalendarWorkspace({
   const [viewMode, setViewMode] = useState('calendar') // 'calendar' | 'list'
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
-
-  // Report Modal state
-  const [reportModal, setReportModal] = useState({
-    open: false,
-    eventIds: [],
-    initialEventId: null,
-  })
+  const [uploadingReportId, setUploadingReportId] = useState(null)
 
   // Admin Modals
   const [showEventForm, setShowEventForm] = useState(false)
@@ -107,42 +100,39 @@ function EventsCalendarWorkspace({
     if (initialSelectedDate) setSelectedDate(initialSelectedDate)
   }, [initialYear, initialMonth, initialSelectedDate])
 
-  useEffect(() => {
-    if (!autoOpenReport || !initialSelectedDate) return
-    const dayEvents = getEventsForDate(events, initialSelectedDate)
-    const completed = dayEvents.filter((ev) => getEffectiveEventStatus(ev, todayStr) === 'completed')
-    if (completed.length > 0) {
-      setReportModal({
-        open: true,
-        eventIds: completed.map((ev) => ev.id),
-        initialEventId: completed[0].id,
-      })
+  const openUploadedReport = (ev) => {
+    const url = getReportUrl(ev)
+    if (!url) {
+      toast.error('No uploaded report found for this event yet.')
+      return false
     }
-  }, [autoOpenReport, initialSelectedDate, events, todayStr])
+    window.open(url, '_blank', 'noopener,noreferrer')
+    return true
+  }
 
-  const liveReportEvents = useMemo(() => {
-    if (!reportModal.open || !reportModal.eventIds.length) return []
-    return reportModal.eventIds
-      .map((id) => events.find((ev) => ev.id === id))
-      .filter(Boolean)
-  }, [reportModal, events])
-
-  const openReportForEvents = (targetEvents, initialEventId = null) => {
-    if (!targetEvents || !targetEvents.length) return
-    setReportModal({
-      open: true,
-      eventIds: targetEvents.map((ev) => ev.id),
-      initialEventId: initialEventId ?? targetEvents[0].id,
-    })
+  const handleAttachReport = async (evId, e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const fd = new FormData()
+    fd.append('one_page_report', file)
+    setUploadingReportId(evId)
+    try {
+      await api.post(`/calendar-events/${evId}/report`, fd)
+      toast.success('Event report uploaded!')
+      await onEventsUpdated?.()
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to upload report.')
+    } finally {
+      setUploadingReportId(null)
+      e.target.value = ''
+    }
   }
 
   useEffect(() => {
     if (!isFullScreenModal || !onClose) return
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        if (reportModal.open) {
-          setReportModal((prev) => ({ ...prev, open: false }))
-        } else if (showEventForm) {
+        if (showEventForm) {
           setShowEventForm(false)
         } else if (showUploadModal) {
           setShowUploadModal(false)
@@ -153,7 +143,7 @@ function EventsCalendarWorkspace({
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isFullScreenModal, onClose, reportModal.open, showEventForm, showUploadModal])
+  }, [isFullScreenModal, onClose, showEventForm, showUploadModal])
 
   // Filter events by search term and status filter
   const filteredEvents = useMemo(() => {
@@ -614,8 +604,14 @@ function EventsCalendarWorkspace({
                     const completedOnDate = dayEvents.filter(
                       (ev) => getEffectiveEventStatus(ev, todayStr) === 'completed',
                     )
-                    if (completedOnDate.length > 0) {
-                      openReportForEvents(completedOnDate)
+                    if (completedOnDate.length === 0) return
+                    const completedWithReport = completedOnDate.filter((ev) => Boolean(getReportUrl(ev)))
+                    if (completedWithReport.length === 1) {
+                      openUploadedReport(completedWithReport[0])
+                    } else if (completedWithReport.length > 1) {
+                      toast('Multiple completed events on this date — click an event or Open Report on the right.')
+                    } else {
+                      toast('No uploaded report attached to this completed event yet.')
                     }
                   }
 
@@ -674,7 +670,7 @@ function EventsCalendarWorkspace({
                                 if (isCompleted) {
                                   e.stopPropagation()
                                   setSelectedDate(cell.dateStr)
-                                  openReportForEvents([ev], ev.id)
+                                  openUploadedReport(ev)
                                 }
                               }}
                               title={isCompleted ? `${ev.event_name} (Click to open report)` : ev.event_name}
@@ -799,15 +795,37 @@ function EventsCalendarWorkspace({
                           </p>
                         )}
 
-                        {(effStatus === 'completed' || ev.one_page_report) && (
-                          <button
-                            type="button"
-                            onClick={() => openReportForEvents([ev], ev.id)}
-                            className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white shadow-sm transition cursor-pointer"
-                          >
-                            <FileText size={14} />
-                            <span>Open Event Report</span>
-                          </button>
+                        {(effStatus === 'completed' || getReportUrl(ev)) && (
+                          <div className="flex flex-wrap gap-2">
+                            {getReportUrl(ev) ? (
+                              <a
+                                href={getReportUrl(ev)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white shadow-sm transition"
+                              >
+                                <ExternalLink size={14} />
+                                <span>Open Uploaded Report</span>
+                              </a>
+                            ) : (
+                              <span className="text-[11px] font-semibold text-slate-400 italic py-1">
+                                No report uploaded yet
+                              </span>
+                            )}
+                            {isAdmin && (
+                              <label className="inline-flex items-center gap-1 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 px-2.5 py-2 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 cursor-pointer transition">
+                                <Upload size={12} />
+                                <span>{uploadingReportId === ev.id ? 'Uploading...' : getReportUrl(ev) ? 'Replace' : 'Upload Report'}</span>
+                                <input
+                                  type="file"
+                                  accept=".pdf,.png,.jpg,.jpeg,.docx"
+                                  className="hidden"
+                                  disabled={uploadingReportId === ev.id}
+                                  onChange={(e) => handleAttachReport(ev.id, e)}
+                                />
+                              </label>
+                            )}
+                          </div>
                         )}
 
                         {/* Admin Quick Controls */}
@@ -947,15 +965,16 @@ function EventsCalendarWorkspace({
                                   <span className={`w-2 h-2 rounded-full ${st.dot}`} />
                                   {st.shortLabel}
                                 </span>
-                                {(effStatus === 'completed' || ev.one_page_report) && (
-                                  <button
-                                    type="button"
-                                    onClick={() => openReportForEvents([ev], ev.id)}
-                                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white shadow-2xs transition cursor-pointer"
+                                {getReportUrl(ev) && (
+                                  <a
+                                    href={getReportUrl(ev)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white shadow-2xs transition"
                                   >
-                                    <FileText size={12} />
+                                    <ExternalLink size={12} />
                                     <span>Open Report</span>
-                                  </button>
+                                  </a>
                                 )}
                               </div>
                             </td>
@@ -1236,16 +1255,6 @@ function EventsCalendarWorkspace({
           </div>
         </div>
       )}
-
-      {/* Completed Event Report Modal */}
-      <EventReportModal
-        isOpen={reportModal.open}
-        onClose={() => setReportModal((prev) => ({ ...prev, open: false }))}
-        events={liveReportEvents}
-        initialEventId={reportModal.initialEventId}
-        isAdmin={isAdmin}
-        onEventsUpdated={onEventsUpdated}
-      />
     </div>
   )
 }

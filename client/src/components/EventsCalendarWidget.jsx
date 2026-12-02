@@ -6,8 +6,10 @@ import {
   WEEKDAYS_MINI,
   buildMonthGrid,
   getDateBoxStatus,
+  getEffectiveEventStatus,
   getEventsForDate,
   getLocalTodayStr,
+  getReportUrl,
 } from '../utils/calendarUtils.js'
 
 function EventsCalendarWidget({ events = [], onOpenFullScreen }) {
@@ -56,7 +58,7 @@ function EventsCalendarWidget({ events = [], onOpenFullScreen }) {
           onOpenFullScreen?.({ year: viewYear, month: viewMonth, dateStr: null })
         }
       }}
-      className="group bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-850 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-blue-200 dark:hover:border-blue-900/60 transition-all duration-200 cursor-pointer flex flex-col justify-between select-none"
+      className="h-full group bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-850 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-blue-200 dark:hover:border-blue-900/60 transition-all duration-200 cursor-pointer flex flex-col justify-between select-none"
       title="Click to open Full Screen Events Calendar"
     >
       {/* Header */}
@@ -143,12 +145,20 @@ function EventsCalendarWidget({ events = [], onOpenFullScreen }) {
                 title={tooltipText}
                 onClick={(e) => {
                   e.stopPropagation()
+                  if (boxStatus === 'completed') {
+                    const completedWithReport = dayEvents.filter(
+                      (ev) => getEffectiveEventStatus(ev, todayStr) === 'completed' && getReportUrl(ev),
+                    )
+                    if (completedWithReport.length === 1) {
+                      window.open(getReportUrl(completedWithReport[0]), '_blank', 'noopener,noreferrer')
+                      return
+                    }
+                  }
                   const [y, m] = cell.dateStr.split('-').map(Number)
                   onOpenFullScreen?.({
                     year: y,
                     month: m - 1,
                     dateStr: cell.dateStr,
-                    autoOpenReport: boxStatus === 'completed',
                   })
                 }}
                 className={`relative h-8 rounded-md border text-[11px] font-bold flex flex-col items-center justify-center transition ${

@@ -561,7 +561,7 @@ function Dashboard({ isPublic = false }) {
   const [selectedStat, setSelectedStat] = useState('')
   const [selectedSubFilter, setSelectedSubFilter] = useState(null)
   const [calendarModalOpen, setCalendarModalOpen] = useState(false)
-  const [calendarInit, setCalendarInit] = useState({ year: null, month: null, dateStr: null, autoOpenReport: false })
+  const [calendarInit, setCalendarInit] = useState({ year: null, month: null, dateStr: null })
   const [dark, setDark] = useState(() => localStorage.getItem('cse_theme') === 'dark')
   const [isDarkTheme, setIsDarkTheme] = useState(() => document.documentElement.classList.contains('dark'))
 
@@ -938,39 +938,15 @@ function Dashboard({ isPublic = false }) {
           </div>
         </motion.div>
 
-        {/* Top Publishing Students List */}
-        <motion.div variants={itemVariants} className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-850 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">Top Publishing Students</h3>
-            <button
-              onClick={() => {
-                setSelectedStat('total_students')
-                setModalOpen(true)
-              }}
-              className="text-xs text-blue-600 hover:text-blue-750 font-bold hover:underline"
-            >
-              View All
-            </button>
-          </div>
-          <div className="space-y-3.5 my-auto">
-            {data.topStudents.map((student, idx) => (
-              <div key={idx} className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  {getRankBadge(idx)}
-                  {/* Initials avatar */}
-                  <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center font-bold text-xs">
-                    {student.student_name.split(' ').map(n => n[0]).slice(0, 2).join('')}
-                  </div>
-                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate max-w-[130px]" title={student.student_name}>
-                    {student.student_name}
-                  </span>
-                </div>
-                <span className="text-xs font-black text-slate-500 dark:text-slate-400">
-                  {student.publications} {student.publications === 1 ? 'Publication' : 'Publications'}
-                </span>
-              </div>
-            ))}
-          </div>
+        {/* Compact Events Calendar Widget (Click to open Full Screen) */}
+        <motion.div variants={itemVariants} className="flex flex-col">
+          <EventsCalendarWidget
+            events={calendarEvents}
+            onOpenFullScreen={({ year, month, dateStr }) => {
+              setCalendarInit({ year, month, dateStr })
+              setCalendarModalOpen(true)
+            }}
+          />
         </motion.div>
       </motion.section>
 
@@ -1211,15 +1187,39 @@ function Dashboard({ isPublic = false }) {
           </div>
         </motion.div>
 
-        {/* Compact Events Calendar Widget (Click to open Full Screen) */}
-        <motion.div variants={itemVariants} className="lg:col-span-1">
-          <EventsCalendarWidget
-            events={calendarEvents}
-            onOpenFullScreen={({ year, month, dateStr, autoOpenReport }) => {
-              setCalendarInit({ year, month, dateStr, autoOpenReport: Boolean(autoOpenReport) })
-              setCalendarModalOpen(true)
-            }}
-          />
+        {/* Top Publishing Students List */}
+        <motion.div variants={itemVariants} className="lg:col-span-1 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-850 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">Top Publishing Students</h3>
+            <button
+              onClick={() => {
+                setSelectedStat('total_students')
+                setModalOpen(true)
+              }}
+              className="text-xs text-blue-600 hover:text-blue-750 font-bold hover:underline"
+            >
+              View All
+            </button>
+          </div>
+          <div className="space-y-3.5 my-auto">
+            {data.topStudents.map((student, idx) => (
+              <div key={idx} className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  {getRankBadge(idx)}
+                  {/* Initials avatar */}
+                  <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center font-bold text-xs">
+                    {student.student_name.split(' ').map(n => n[0]).slice(0, 2).join('')}
+                  </div>
+                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate max-w-[130px]" title={student.student_name}>
+                    {student.student_name}
+                  </span>
+                </div>
+                <span className="text-xs font-black text-slate-500 dark:text-slate-400">
+                  {student.publications} {student.publications === 1 ? 'Publication' : 'Publications'}
+                </span>
+              </div>
+            ))}
+          </div>
         </motion.div>
       </motion.section>
 
@@ -1250,7 +1250,6 @@ function Dashboard({ isPublic = false }) {
             initialYear={calendarInit.year}
             initialMonth={calendarInit.month}
             initialSelectedDate={calendarInit.dateStr}
-            autoOpenReport={calendarInit.autoOpenReport}
           />
         )}
       </AnimatePresence>

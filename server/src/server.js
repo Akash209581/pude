@@ -28,19 +28,22 @@ app.use(rateLimit({ windowMs: 15 * 60 * 1000, limit: 250 }));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
-const staticOptions = {
-  setHeaders: (res, filePath) => {
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    const ext = path.extname(filePath).toLowerCase();
-    if (ext === '.pdf' || ext === '.docx') {
-      res.setHeader('Content-Disposition', `attachment; filename="${path.basename(filePath)}"`);
-    }
-  },
+const staticHeaderMiddleware = (req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  const ext = path.extname(req.path).toLowerCase();
+  const filename = path.basename(req.path);
+  if (ext === '.docx' || (ext === '.pdf' && req.query.download === '1')) {
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+  } else if (ext === '.pdf') {
+    res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
+  }
+  return next();
 };
 
-app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads'), staticOptions));
-app.use('/publications/uploads', express.static(path.join(__dirname, '..', 'uploads'), staticOptions));
-app.use('/events/uploads', express.static(path.join(__dirname, '..', 'uploads'), staticOptions));
+const uploadsDir = path.join(__dirname, '..', 'uploads');
+app.use('/uploads', staticHeaderMiddleware, express.static(uploadsDir));
+app.use('/publications/uploads', staticHeaderMiddleware, express.static(uploadsDir));
+app.use('/events/uploads', staticHeaderMiddleware, express.static(uploadsDir));
 
 app.get('/health', (req, res) => res.json({ ok: true }));
 

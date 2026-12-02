@@ -14,6 +14,11 @@ export function formatDocPath(path) {
   return path
 }
 
+export function getReportUrl(event) {
+  const path = formatDocPath(event?.one_page_report)
+  return path ? `${apiOrigin}${path}` : ''
+}
+
 export function pad2(n) {
   return String(n).padStart(2, '0')
 }

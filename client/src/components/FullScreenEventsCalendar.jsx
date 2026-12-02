@@ -11,7 +11,6 @@ function FullScreenEventsCalendar({
   initialYear,
   initialMonth,
   initialSelectedDate,
-  autoOpenReport = false,
 }) {
   if (!isOpen) return null
 
@@ -37,7 +36,6 @@ function FullScreenEventsCalendar({
           initialYear={initialYear}
           initialMonth={initialMonth}
           initialSelectedDate={initialSelectedDate}
-          autoOpenReport={autoOpenReport}
           isFullScreenModal={true}
           onClose={onClose}
         />
