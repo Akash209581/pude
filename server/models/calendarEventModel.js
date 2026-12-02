@@ -41,7 +41,21 @@ function ensureTable() {
               FROM events e
               WHERE COALESCE(e.calendar_synced, FALSE) = FALSE
               ON CONFLICT (source_event_id) DO NOTHING;
-              UPDATE events SET calendar_synced = TRUE WHERE COALESCE(calendar_synced, FALSE) = FALSE;
+              UPDATE events e
+              SET calendar_synced = TRUE
+              WHERE COALESCE(e.calendar_synced, FALSE) = FALSE;
+
+              -- Also link any unlinked calendar_events row matching an uploaded event by name + date
+              UPDATE calendar_events ce
+              SET source_event_id = e.id
+              FROM events e
+              WHERE ce.source_event_id IS NULL
+                AND LOWER(ce.event_name) = LOWER(e.event_name)
+                AND ce.from_date = e.from_date
+                AND NOT EXISTS (
+                  SELECT 1 FROM calendar_events existing_ce
+                  WHERE existing_ce.source_event_id = e.id
+                );
             END IF;
           END $$;
         `);
@@ -311,29 +325,77 @@ async function remove(id) {
 async function upsertFromEvent(eventRow, createdBy = null) {
   if (!eventRow || !eventRow.id) return null;
   await ensureTable();
+
+  const cleanName = String(eventRow.event_name || '').trim();
+  const cleanType = eventRow.event_type?.trim() || null;
+  const cleanVenue = eventRow.venue?.trim() || null;
+  const cleanCoord = eventRow.coordinator_name?.trim() || null;
+  const cleanDesc = eventRow.description?.trim() || null;
+
+  // 1. Check if already linked via source_event_id
+  const linked = await db.query(
+    'SELECT id FROM calendar_events WHERE source_event_id = $1',
+    [eventRow.id],
+  );
+  if (linked.rowCount > 0) {
+    await db.query(
+      `UPDATE calendar_events SET
+        event_name = $1,
+        event_type = $2,
+        from_date = $3,
+        to_date = $4,
+        venue = $5,
+        coordinator_name = $6,
+        description = $7,
+        updated_at = NOW()
+       WHERE id = $8`,
+      [cleanName, cleanType, eventRow.from_date, eventRow.to_date || null, cleanVenue, cleanCoord, cleanDesc, linked.rows[0].id],
+    );
+    await db.query('UPDATE events SET calendar_synced = TRUE WHERE id = $1', [eventRow.id]);
+    return findById(linked.rows[0].id);
+  }
+
+  // 2. Check if an unlinked calendar event exists with the same name & date
+  const unlinked = await db.query(
+    `SELECT id FROM calendar_events
+     WHERE source_event_id IS NULL
+       AND LOWER(event_name) = LOWER($1)
+       AND from_date = $2::date
+     LIMIT 1`,
+    [cleanName, eventRow.from_date],
+  );
+  if (unlinked.rowCount > 0) {
+    await db.query(
+      `UPDATE calendar_events SET
+        source_event_id = $1,
+        event_type = COALESCE($2, event_type),
+        to_date = COALESCE($3, to_date),
+        venue = COALESCE($4, venue),
+        coordinator_name = COALESCE($5, coordinator_name),
+        description = COALESCE($6, description),
+        updated_at = NOW()
+       WHERE id = $7`,
+      [eventRow.id, cleanType, eventRow.to_date || null, cleanVenue, cleanCoord, cleanDesc, unlinked.rows[0].id],
+    );
+    await db.query('UPDATE events SET calendar_synced = TRUE WHERE id = $1', [eventRow.id]);
+    return findById(unlinked.rows[0].id);
+  }
+
+  // 3. Otherwise insert new calendar event linked to this event
   const { rows } = await db.query(
     `INSERT INTO calendar_events (
       source_event_id, event_name, event_type, from_date, to_date, venue, coordinator_name, description, status, created_by
     ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'scheduled', $9)
-    ON CONFLICT (source_event_id) DO UPDATE SET
-      event_name = EXCLUDED.event_name,
-      event_type = EXCLUDED.event_type,
-      from_date = EXCLUDED.from_date,
-      to_date = EXCLUDED.to_date,
-      venue = EXCLUDED.venue,
-      coordinator_name = EXCLUDED.coordinator_name,
-      description = EXCLUDED.description,
-      updated_at = NOW()
     RETURNING id`,
     [
       eventRow.id,
-      String(eventRow.event_name || '').trim(),
-      eventRow.event_type?.trim() || null,
+      cleanName,
+      cleanType,
       eventRow.from_date,
       eventRow.to_date || null,
-      eventRow.venue?.trim() || null,
-      eventRow.coordinator_name?.trim() || null,
-      eventRow.description?.trim() || null,
+      cleanVenue,
+      cleanCoord,
+      cleanDesc,
       createdBy,
     ],
   );

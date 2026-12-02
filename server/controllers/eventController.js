@@ -58,9 +58,7 @@ async function create(req, res, next) {
       sample_certificate: getFilePath(req.files, 'sample_certificate') || req.body.sample_certificate || null,
       budget_report: getFilePath(req.files, 'budget_report') || req.body.budget_report || null,
     });
-    if (req.user?.role === 'admin') {
-      await calendarEvents.upsertFromEvent(event, req.user?.id || null);
-    }
+    await calendarEvents.upsertFromEvent(event, req.user?.id || null);
     return res.status(201).json(event);
   } catch (error) {
     return next(error);
