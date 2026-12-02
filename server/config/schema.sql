@@ -128,8 +128,11 @@ CREATE TABLE IF NOT EXISTS events (
   winners_list TEXT,
   sample_certificate TEXT,
   budget_report TEXT,
+  calendar_synced BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE events ADD COLUMN IF NOT EXISTS calendar_synced BOOLEAN NOT NULL DEFAULT FALSE;
 
 CREATE TABLE IF NOT EXISTS pending_edits (
   id SERIAL PRIMARY KEY,
@@ -141,4 +144,26 @@ CREATE TABLE IF NOT EXISTS pending_edits (
   status VARCHAR(30) NOT NULL DEFAULT 'pending',
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS calendar_events (
+  id SERIAL PRIMARY KEY,
+  source_event_id INTEGER UNIQUE REFERENCES events(id) ON DELETE CASCADE,
+  event_name TEXT NOT NULL,
+  event_type VARCHAR(120),
+  from_date DATE NOT NULL,
+  to_date DATE,
+  venue VARCHAR(220),
+  coordinator_name VARCHAR(180),
+  description TEXT,
+  one_page_report TEXT,
+  status VARCHAR(30) NOT NULL DEFAULT 'scheduled',
+  created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE calendar_events ADD COLUMN IF NOT EXISTS source_event_id INTEGER UNIQUE REFERENCES events(id) ON DELETE CASCADE;
+ALTER TABLE calendar_events ADD COLUMN IF NOT EXISTS one_page_report TEXT;
+
+CREATE INDEX IF NOT EXISTS idx_calendar_events_from_date ON calendar_events(from_date);
 

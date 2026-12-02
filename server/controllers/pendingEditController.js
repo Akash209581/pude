@@ -1,6 +1,7 @@
 const pendingEdits = require('../models/pendingEditModel');
 const publications = require('../models/publicationModel');
 const events = require('../models/eventModel');
+const calendarEvents = require('../models/calendarEventModel');
 
 async function listPending(req, res, next) {
   try {
@@ -38,6 +39,9 @@ async function approvePending(req, res, next) {
       updatedItem = await publications.update(item.target_id, item.changes_data);
     } else if (item.target_type === 'event') {
       updatedItem = await events.update(item.target_id, item.changes_data);
+      if (updatedItem) {
+        await calendarEvents.upsertFromEvent(updatedItem, req.user?.id || null);
+      }
     }
 
     await pendingEdits.deletePendingEdit(item.id);

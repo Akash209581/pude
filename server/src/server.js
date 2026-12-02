@@ -12,9 +12,11 @@ const authRoutes = require('../routes/authRoutes');
 const dashboardRoutes = require('../routes/dashboardRoutes');
 const publicationRoutes = require('../routes/publicationRoutes');
 const eventRoutes = require('../routes/eventRoutes');
+const calendarEventRoutes = require('../routes/calendarEventRoutes');
 const pendingEditRoutes = require('../routes/pendingEditRoutes');
 const publicationController = require('../controllers/publicationController');
 const eventController = require('../controllers/eventController');
+const calendarEventController = require('../controllers/calendarEventController');
 const { startBackupScheduler } = require('../utils/backupScheduler');
 
 const app = express();
@@ -52,11 +54,13 @@ apiRouter.use('/api', pendingEditRoutes);
 apiRouter.use('/api/public', dashboardRoutes);
 apiRouter.get('/api/public/publications', publicationController.list);
 apiRouter.get('/api/public/events', eventController.list);
+apiRouter.get('/api/public/calendar-events', calendarEventController.list);
 apiRouter.get('/api/public/students', publicationController.listStudents);
 
 apiRouter.use('/api', authenticate, requireTaOrAdmin, dashboardRoutes);
 apiRouter.use('/api', authenticate, requireTaOrAdmin, publicationRoutes);
 apiRouter.use('/api', authenticate, requireTaOrAdmin, eventRoutes);
+apiRouter.use('/api', authenticate, requireTaOrAdmin, calendarEventRoutes);
 
 app.use(prefix, apiRouter);
 app.use(notFound);

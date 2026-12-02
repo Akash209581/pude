@@ -1,6 +1,7 @@
 const path = require('path');
 const fs = require('fs');
 const events = require('../models/eventModel');
+const calendarEvents = require('../models/calendarEventModel');
 const pendingEdits = require('../models/pendingEditModel');
 const { UPLOADS_DIR } = require('../middleware/upload');
 
@@ -57,6 +58,9 @@ async function create(req, res, next) {
       sample_certificate: getFilePath(req.files, 'sample_certificate') || req.body.sample_certificate || null,
       budget_report: getFilePath(req.files, 'budget_report') || req.body.budget_report || null,
     });
+    if (req.user?.role === 'admin') {
+      await calendarEvents.upsertFromEvent(event, req.user?.id || null);
+    }
     return res.status(201).json(event);
   } catch (error) {
     return next(error);
@@ -94,6 +98,7 @@ async function update(req, res, next) {
         if (newWinners && existing.winners_list) deletePhysicalFile(existing.winners_list);
         if (newCert && existing.sample_certificate) deletePhysicalFile(existing.sample_certificate);
         if (newBudget && existing.budget_report) deletePhysicalFile(existing.budget_report);
+        await calendarEvents.upsertFromEvent(event, req.user?.id || null);
       }
       return res.json(event);
     }

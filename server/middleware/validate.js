@@ -42,4 +42,26 @@ const eventRules = [
   body('outcome').optional().trim(),
 ];
 
-module.exports = { handleValidation, loginRules, publicationRules, eventRules };
+const calendarEventRules = [
+  body('event_name').trim().notEmpty().withMessage('Event name is required.'),
+  body('from_date').matches(/^\d{4}-\d{2}-\d{2}$/).withMessage('From date must be in YYYY-MM-DD format.'),
+  body('to_date').optional({ checkFalsy: true }).matches(/^\d{4}-\d{2}-\d{2}$/).withMessage('To date must be in YYYY-MM-DD format.'),
+  body('event_type').optional({ checkFalsy: true }).trim(),
+  body('venue').optional({ checkFalsy: true }).trim(),
+  body('coordinator_name').optional({ checkFalsy: true }).trim(),
+  body('description').optional({ checkFalsy: true }).trim(),
+  body('status').optional({ checkFalsy: true }).isIn(['scheduled', 'completed', 'not_conducted']).withMessage('Invalid event status.'),
+];
+
+const calendarStatusRules = [
+  body('status').isIn(['scheduled', 'completed', 'not_conducted']).withMessage('Status must be scheduled, completed, or not_conducted.'),
+];
+
+module.exports = {
+  handleValidation,
+  loginRules,
+  publicationRules,
+  eventRules,
+  calendarEventRules,
+  calendarStatusRules,
+};

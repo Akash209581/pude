@@ -4,6 +4,7 @@ import { useAuth } from './contexts/useAuth.js'
 import Layout from './components/Layout.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Events from './pages/Events.jsx'
+import EventCalendar from './pages/EventCalendar.jsx'
 import Login from './pages/Login.jsx'
 import Publications from './pages/Publications.jsx'
 import UploadPublications from './pages/UploadPublications.jsx'
@@ -38,6 +39,7 @@ function App() {
           <Route index element={<Dashboard />} />
           <Route path="publications" element={<Publications />} />
           <Route path="events" element={<Events />} />
+          <Route path="event-calendar" element={<EventCalendar />} />
           <Route path="upload-publications" element={<UploadPublications />} />
           <Route path="users" element={<AdminRoute><UserManagement /></AdminRoute>} />
           <Route path="approvals" element={<AdminRoute><Approvals /></AdminRoute>} />

@@ -28,7 +28,7 @@ async function createBackup() {
   console.log(`Backup Location: ${backupDir}\n`);
 
   // 1. Backup Database Tables to JSON & SQL format
-  const tables = ['users', 'publications', 'publication_authors', 'events', 'pending_edits'];
+  const tables = ['users', 'publications', 'publication_authors', 'events', 'pending_edits', 'calendar_events'];
   const fullDump = {};
 
   for (const table of tables) {

@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { BarChart3, CalendarDays, CheckSquare, FileSpreadsheet, LibraryBig, LogOut, Menu, Moon, Sun, Users, X } from 'lucide-react'
+import { BarChart3, Calendar, CalendarDays, CheckSquare, FileSpreadsheet, LibraryBig, LogOut, Menu, Moon, Sun, Users, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useAuth } from '../contexts/useAuth.js'
 import api from '../services/api.js'
@@ -23,6 +23,7 @@ function Layout() {
     { to: '/', label: 'Dashboard', icon: BarChart3 },
     { to: '/publications', label: 'Publications', icon: LibraryBig },
     { to: '/events', label: 'Events', icon: CalendarDays },
+    { to: '/event-calendar', label: 'Events Calendar', icon: Calendar },
     { to: '/upload-publications', label: 'Upload Publications', icon: FileSpreadsheet },
     ...(user?.role === 'admin'
       ? [

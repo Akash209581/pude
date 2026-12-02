@@ -93,6 +93,41 @@ async function migrate() {
       await client.query('ALTER TABLE events ADD COLUMN budget_report TEXT');
     }
 
+    // Add calendar_events table and sync existing events if missing
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS calendar_events (
+        id SERIAL PRIMARY KEY,
+        source_event_id INTEGER UNIQUE REFERENCES events(id) ON DELETE CASCADE,
+        event_name TEXT NOT NULL,
+        event_type VARCHAR(120),
+        from_date DATE NOT NULL,
+        to_date DATE,
+        venue VARCHAR(220),
+        coordinator_name VARCHAR(180),
+        description TEXT,
+        one_page_report TEXT,
+        status VARCHAR(30) NOT NULL DEFAULT 'scheduled',
+        created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `);
+    await client.query('ALTER TABLE calendar_events ADD COLUMN IF NOT EXISTS source_event_id INTEGER UNIQUE REFERENCES events(id) ON DELETE CASCADE');
+    await client.query('ALTER TABLE calendar_events ADD COLUMN IF NOT EXISTS one_page_report TEXT');
+    await client.query('ALTER TABLE events ADD COLUMN IF NOT EXISTS calendar_synced BOOLEAN NOT NULL DEFAULT FALSE');
+    await client.query(`
+      INSERT INTO calendar_events (
+        source_event_id, event_name, event_type, from_date, to_date, venue, coordinator_name, description, status
+      )
+      SELECT
+        e.id, e.event_name, e.event_type, e.from_date, e.to_date, e.venue, e.coordinator_name, e.description, 'scheduled'
+      FROM events e
+      WHERE COALESCE(e.calendar_synced, FALSE) = FALSE
+      ON CONFLICT (source_event_id) DO NOTHING
+    `);
+    await client.query('UPDATE events SET calendar_synced = TRUE WHERE COALESCE(calendar_synced, FALSE) = FALSE');
+    await client.query('CREATE INDEX IF NOT EXISTS idx_calendar_events_from_date ON calendar_events(from_date)');
+
     // Re-index publications serial_no to be fully sequential starting from 1
     console.log('Re-indexing existing publications serial numbers sequentially...');
     await client.query(`

@@ -1,10 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { BookOpen, CalendarClock, CalendarPlus, FileText, LibraryBig, Users, Search, X, Moon, Sun, ArrowUpRight, Sparkles, Trophy, Calendar, MapPin, Clock } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import api from '../services/api.js'
 import Spinner from '../components/Spinner.jsx'
+import EventsCalendarWidget from '../components/EventsCalendarWidget.jsx'
+import FullScreenEventsCalendar from '../components/FullScreenEventsCalendar.jsx'
+import { useAuth } from '../contexts/useAuth.js'
 
 const apiOrigin = import.meta.env.VITE_API_ORIGIN ?? 'http://localhost:5000';
 
@@ -550,18 +553,35 @@ function DetailModal({ isOpen, onClose, statType, isPublic, subFilter }) {
 }
 
 function Dashboard({ isPublic = false }) {
+  const { user } = useAuth()
   const [data, setData] = useState(null)
+  const [calendarEvents, setCalendarEvents] = useState([])
   const [loading, setLoading] = useState(true)
   const [modalOpen, setModalOpen] = useState(false)
   const [selectedStat, setSelectedStat] = useState('')
   const [selectedSubFilter, setSelectedSubFilter] = useState(null)
+  const [calendarModalOpen, setCalendarModalOpen] = useState(false)
+  const [calendarInit, setCalendarInit] = useState({ year: null, month: null, dateStr: null, autoOpenReport: false })
   const [dark, setDark] = useState(() => localStorage.getItem('cse_theme') === 'dark')
   const [isDarkTheme, setIsDarkTheme] = useState(() => document.documentElement.classList.contains('dark'))
+
+  const refreshCalendarEvents = useCallback(async () => {
+    try {
+      const calEndpoint = isPublic ? '/public/calendar-events' : '/calendar-events'
+      const { data: calRows } = await api.get(calEndpoint)
+      setCalendarEvents(calRows || [])
+    } catch (err) {
+      console.error(err)
+    }
+  }, [isPublic])
 
   useEffect(() => {
     const endpoint = isPublic ? '/public/dashboard' : '/dashboard'
     api.get(endpoint)
-      .then(({ data }) => setData(data))
+      .then(({ data }) => {
+        setData(data)
+        setCalendarEvents(data?.calendarEvents || [])
+      })
       .catch((err) => console.error(err))
       .finally(() => setLoading(false))
   }, [isPublic])
@@ -1160,15 +1180,15 @@ function Dashboard({ isPublic = false }) {
         </motion.div>
       </motion.section>
 
-      {/* 4. Department Events Timeline (Horizontal Full Width) */}
+      {/* 4. Department Events Timeline & Events Calendar */}
       <motion.section
         variants={containerVariants}
         initial="hidden"
         animate="show"
-        className="grid gap-6"
+        className="grid gap-6 lg:grid-cols-3"
       >
         {/* Department Events Timeline (Horizontal Stepper) */}
-        <motion.div variants={itemVariants} className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-850 rounded-2xl p-5 shadow-sm flex flex-col justify-between relative overflow-hidden">
+        <motion.div variants={itemVariants} className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-850 rounded-2xl p-5 shadow-sm flex flex-col justify-between relative overflow-hidden">
           <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100 mb-6">Department Events Timeline</h3>
           
           <div className="relative flex items-center justify-between my-auto py-2">
@@ -1190,9 +1210,20 @@ function Dashboard({ isPublic = false }) {
             ))}
           </div>
         </motion.div>
+
+        {/* Compact Events Calendar Widget (Click to open Full Screen) */}
+        <motion.div variants={itemVariants} className="lg:col-span-1">
+          <EventsCalendarWidget
+            events={calendarEvents}
+            onOpenFullScreen={({ year, month, dateStr, autoOpenReport }) => {
+              setCalendarInit({ year, month, dateStr, autoOpenReport: Boolean(autoOpenReport) })
+              setCalendarModalOpen(true)
+            }}
+          />
+        </motion.div>
       </motion.section>
 
-      {/* 5. Detail Modal */}
+      {/* 5. Detail Modal & Full-Screen Events Calendar */}
       <AnimatePresence>
         {modalOpen && (
           <DetailModal
@@ -1204,6 +1235,22 @@ function Dashboard({ isPublic = false }) {
             statType={selectedStat}
             isPublic={isPublic}
             subFilter={selectedSubFilter}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {calendarModalOpen && (
+          <FullScreenEventsCalendar
+            isOpen={calendarModalOpen}
+            onClose={() => setCalendarModalOpen(false)}
+            events={calendarEvents}
+            onEventsUpdated={refreshCalendarEvents}
+            isAdmin={!isPublic && user?.role === 'admin'}
+            initialYear={calendarInit.year}
+            initialMonth={calendarInit.month}
+            initialSelectedDate={calendarInit.dateStr}
+            autoOpenReport={calendarInit.autoOpenReport}
           />
         )}
       </AnimatePresence>
