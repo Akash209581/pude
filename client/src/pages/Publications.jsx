@@ -230,7 +230,9 @@ function Publications() {
           <button className="btn-secondary cursor-pointer" onClick={exportCSV}>
             <Download size={16} /> {selectedIds.length > 0 ? 'Export Selected (CSV)' : 'Export CSV'}
           </button>
-          <button className="btn-primary cursor-pointer" onClick={startCreate}><Plus size={16} /> Add</button>
+          {user?.role !== 'event_user' && (
+            <button className="btn-primary cursor-pointer" onClick={startCreate}><Plus size={16} /> Add</button>
+          )}
         </div>
       </div>
 
@@ -327,7 +329,9 @@ function Publications() {
                   <td>
                     <div className="flex gap-2">
                       <button className="icon-button cursor-pointer" onClick={() => exportSingle(row)} title="Download CSV" aria-label="Download CSV"><Download size={14} /></button>
-                      <button className="icon-button cursor-pointer" onClick={() => startEdit(row)} aria-label="Edit"><Edit3 size={16} /></button>
+                      {user?.role !== 'event_user' && (
+                        <button className="icon-button cursor-pointer" onClick={() => startEdit(row)} aria-label="Edit"><Edit3 size={16} /></button>
+                      )}
                       {user?.role === 'admin' && (
                         <button className="btn-danger cursor-pointer" onClick={() => deletePublication(row.id)} title="Delete"><Trash2 size={16} /></button>
                       )}

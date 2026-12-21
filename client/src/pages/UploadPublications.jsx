@@ -2,8 +2,11 @@ import { useState } from 'react'
 import { FileSpreadsheet, Upload } from 'lucide-react'
 import toast from 'react-hot-toast'
 import api from '../services/api.js'
+import { useAuth } from '../contexts/useAuth.js'
 
 function UploadPublications() {
+  const { user } = useAuth()
+  const isReadOnly = user?.role === 'event_user'
   const [file, setFile] = useState(null)
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState(null)
@@ -34,8 +37,13 @@ function UploadPublications() {
         <h2 className="text-2xl font-bold">Upload Publications</h2>
         <p className="text-sm text-slate-500">Put publication details on the first row, then add co-author rows below with only Student Name and Regd.No filled.</p>
       </div>
+      {isReadOnly && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-300">
+          Read-only access: your account does not have permission to upload publications.
+        </div>
+      )}
       <form onSubmit={handleUpload} className="glass-panel p-6">
-        <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-blue-200 bg-blue-50/70 p-10 text-center transition hover:border-blue-400 dark:border-blue-900 dark:bg-blue-950/30">
+        <label className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-blue-200 bg-blue-50/70 p-10 text-center transition dark:border-blue-900 dark:bg-blue-950/30 ${isReadOnly ? 'cursor-not-allowed opacity-60' : 'cursor-pointer hover:border-blue-400'}`}>
           <FileSpreadsheet className="mb-3 text-blue-700 dark:text-blue-300" size={42} />
           <span className="font-semibold">{file ? file.name : 'Choose Excel file'}</span>
           <span className="mt-1 text-sm text-slate-500">xlsx, xls, or csv up to 8 MB</span>
@@ -43,6 +51,7 @@ function UploadPublications() {
             className="hidden"
             type="file"
             accept=".xlsx,.xls,.csv"
+            disabled={isReadOnly}
             onChange={(event) => {
               const selectedFile = event.target.files?.[0] || null;
               if (selectedFile) {
@@ -52,7 +61,7 @@ function UploadPublications() {
             }}
           />
         </label>
-        <button className="btn-primary mt-5" disabled={loading}><Upload size={16} /> {loading ? 'Uploading...' : 'Upload and Import'}</button>
+        <button className="btn-primary mt-5" disabled={loading || isReadOnly}><Upload size={16} /> {loading ? 'Uploading...' : 'Upload and Import'}</button>
       </form>
       {result && (
         <section className="grid gap-4 md:grid-cols-3">

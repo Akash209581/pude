@@ -135,6 +135,7 @@ function UserManagement() {
                 onChange={(e) => setForm({ ...form, role: e.target.value })}
               >
                 <option value="ta">Teaching Assistant (Upload/Edit Only)</option>
+                <option value="event_user">Event User (Add Events Only)</option>
                 <option value="admin">Administrator (Full Access & User Management)</option>
               </select>
             </div>
@@ -186,9 +187,15 @@ function UserManagement() {
                       <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${
                         u.role === 'admin'
                           ? 'bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300'
-                          : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                          : u.role === 'event_user'
+                            ? 'bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                            : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                       }`}>
-                        {u.role === 'admin' ? 'Administrator' : 'Teaching Assistant (TA)'}
+                        {u.role === 'admin'
+                          ? 'Administrator'
+                          : u.role === 'event_user'
+                            ? 'Event User (Add Events Only)'
+                            : 'Teaching Assistant (TA)'}
                       </span>
                     </td>
                     <td className="py-3 px-4 text-slate-500 dark:text-slate-400 text-xs">

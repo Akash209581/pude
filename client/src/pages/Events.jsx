@@ -683,16 +683,18 @@ function Events() {
                   </div>
 
                   {/* Actions */}
-                  <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-850 flex gap-2">
-                    <button className="btn-secondary flex-1 justify-center py-1.5 text-xs cursor-pointer" onClick={() => startEdit(event)}>
-                      <Edit3 size={14} /> Edit
-                    </button>
-                    {user?.role === 'admin' && (
-                      <button className="btn-danger py-1.5 px-3 text-xs cursor-pointer" onClick={() => deleteEvent(event.id)} title="Delete Event">
-                        <Trash2 size={14} />
+                  {user?.role !== 'event_user' && (
+                    <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-850 flex gap-2">
+                      <button className="btn-secondary flex-1 justify-center py-1.5 text-xs cursor-pointer" onClick={() => startEdit(event)}>
+                        <Edit3 size={14} /> Edit
                       </button>
-                    )}
-                  </div>
+                      {user?.role === 'admin' && (
+                        <button className="btn-danger py-1.5 px-3 text-xs cursor-pointer" onClick={() => deleteEvent(event.id)} title="Delete Event">
+                          <Trash2 size={14} />
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
               </article>
             )

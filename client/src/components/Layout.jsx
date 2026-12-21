@@ -19,8 +19,9 @@ function Layout() {
     }
   }, [user, location.pathname])
 
+  const dashboardPath = user?.role === 'event_user' ? '/user' : '/'
   const links = [
-    { to: '/', label: 'Dashboard', icon: BarChart3 },
+    { to: dashboardPath, label: 'Dashboard', icon: BarChart3 },
     { to: '/publications', label: 'Publications', icon: LibraryBig },
     { to: '/events', label: 'Events', icon: CalendarDays },
     { to: '/event-calendar', label: 'Events Calendar', icon: Calendar },
@@ -55,7 +56,7 @@ function Layout() {
         </div>
         <nav className="space-y-2">
           {links.map(({ to, label, icon: Icon, badge }) => (
-            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition ${isActive ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'text-slate-600 hover:bg-blue-50 hover:text-blue-700 dark:text-slate-300 dark:hover:bg-slate-800'}`}>
+            <NavLink key={to} to={to} end={to === '/' || to === '/user'} className={({ isActive }) => `flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition ${isActive ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'text-slate-600 hover:bg-blue-50 hover:text-blue-700 dark:text-slate-300 dark:hover:bg-slate-800'}`}>
               <span className="flex items-center gap-3">
                 <Icon size={18} /> {label}
               </span>
@@ -71,7 +72,11 @@ function Layout() {
           <div className="rounded-lg border border-slate-200 bg-white/70 p-3 text-sm dark:border-slate-800 dark:bg-slate-950/50">
             <p className="font-semibold">{user?.username}</p>
             <p className="text-slate-500 font-medium text-xs">
-              {user?.role === 'admin' ? 'Administrator' : 'Teaching Assistant (TA)'}
+              {user?.role === 'admin'
+                ? 'Administrator'
+                : user?.role === 'event_user'
+                  ? 'Event User (Add Only)'
+                  : 'Teaching Assistant (TA)'}
             </p>
           </div>
           <button className="btn-secondary w-full justify-center" onClick={logout}><LogOut size={16} /> Logout</button>

@@ -5,11 +5,11 @@ import toast from 'react-hot-toast'
 import { useAuth } from '../contexts/useAuth.js'
 
 function Login() {
-  const { login, token } = useAuth()
+  const { login, token, user } = useAuth()
   const [form, setForm] = useState({ username: '', password: '' })
   const [loading, setLoading] = useState(false)
 
-  if (token) return <Navigate to="/" replace />
+  if (token) return <Navigate to={user?.role === 'event_user' ? '/user' : '/'} replace />
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -41,7 +41,7 @@ function Login() {
             <LockKeyhole />
           </div>
           <h2 className="text-3xl font-bold text-slate-950 dark:text-white">Portal Login</h2>
-          <p className="mt-2 text-sm text-slate-500">Sign in with your Admin or TA account to continue.</p>
+          <p className="mt-2 text-sm text-slate-500">Sign in with your portal account to continue.</p>
           <div className="mt-8 space-y-4">
             <div>
               <label className="label" htmlFor="username">Username</label>

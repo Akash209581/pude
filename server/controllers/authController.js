@@ -7,7 +7,7 @@ async function login(req, res, next) {
     const { username, password } = req.body;
     const user = await users.findByUsername(username);
 
-    if (!user || !['admin', 'ta'].includes(user.role)) {
+    if (!user || !['admin', 'ta', 'event_user'].includes(user.role)) {
       return res.status(401).json({ message: 'Invalid username or password.' });
     }
 
@@ -46,7 +46,8 @@ async function addUser(req, res, next) {
       return res.status(400).json({ message: 'Username and password are required.' });
     }
 
-    const targetRole = role === 'admin' ? 'admin' : 'ta';
+    const allowedRoles = ['admin', 'ta', 'event_user'];
+    const targetRole = allowedRoles.includes(role) ? role : 'ta';
     const existing = await users.findByUsername(username);
 
     if (existing) {

@@ -18,7 +18,22 @@ function ProtectedRoute({ children }) {
 
 function AdminRoute({ children }) {
   const { user } = useAuth()
-  return user?.role === 'admin' ? children : <Navigate to="/" replace />
+  return user?.role === 'admin' ? children : <Navigate to={user?.role === 'event_user' ? '/user' : '/'} replace />
+}
+
+function HomeRoute() {
+  const { user } = useAuth()
+  return user?.role === 'event_user' ? <Navigate to="/user" replace /> : <Dashboard />
+}
+
+function EventUserRoute({ children }) {
+  const { user } = useAuth()
+  return user?.role === 'event_user' ? children : <Navigate to="/" replace />
+}
+
+function DefaultFallback() {
+  const { user } = useAuth()
+  return <Navigate to={user?.role === 'event_user' ? '/user' : '/'} replace />
 }
 
 function App() {
@@ -36,15 +51,16 @@ function App() {
             </ProtectedRoute>
           }
         >
-          <Route index element={<Dashboard />} />
+          <Route index element={<HomeRoute />} />
           <Route path="publications" element={<Publications />} />
           <Route path="events" element={<Events />} />
           <Route path="event-calendar" element={<EventCalendar />} />
           <Route path="upload-publications" element={<UploadPublications />} />
+          <Route path="user" element={<EventUserRoute><Dashboard /></EventUserRoute>} />
           <Route path="users" element={<AdminRoute><UserManagement /></AdminRoute>} />
           <Route path="approvals" element={<AdminRoute><Approvals /></AdminRoute>} />
         </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<DefaultFallback />} />
       </Routes>
     </>
   )

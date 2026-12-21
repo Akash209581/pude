@@ -31,4 +31,13 @@ function requireTaOrAdmin(req, res, next) {
   return next();
 }
 
-module.exports = { authenticate, requireAdmin, requireTaOrAdmin };
+function requireEventCreator(req, res, next) {
+  if (!['admin', 'ta', 'event_user'].includes(req.user?.role)) {
+    return res.status(403).json({ message: 'Access denied.' });
+  }
+  return next();
+}
+
+const requirePortalRead = requireEventCreator;
+
+module.exports = { authenticate, requireAdmin, requireTaOrAdmin, requireEventCreator, requirePortalRead };

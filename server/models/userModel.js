@@ -36,10 +36,21 @@ async function createAdmin(username, passwordHash) {
   return rows[0];
 }
 
+async function createEventUser(username, passwordHash) {
+  const { rows } = await db.query(
+    `INSERT INTO users (username, password_hash, role)
+     VALUES ($1, $2, 'event_user')
+     ON CONFLICT (username) DO UPDATE SET password_hash = EXCLUDED.password_hash, role = 'event_user'
+     RETURNING id, username, role`,
+    [username, passwordHash],
+  );
+  return rows[0];
+}
+
 async function deleteUser(id) {
   const { rows } = await db.query('DELETE FROM users WHERE id = $1 RETURNING id, username', [id]);
   return rows[0];
 }
 
-module.exports = { findByUsername, findById, listUsers, createUser, createAdmin, deleteUser };
+module.exports = { findByUsername, findById, listUsers, createUser, createAdmin, createEventUser, deleteUser };
 
