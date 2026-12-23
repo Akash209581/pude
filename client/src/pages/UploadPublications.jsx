@@ -2,11 +2,9 @@ import { useState } from 'react'
 import { FileSpreadsheet, Upload } from 'lucide-react'
 import toast from 'react-hot-toast'
 import api from '../services/api.js'
-import { useAuth } from '../contexts/useAuth.js'
 
 function UploadPublications() {
-  const { user } = useAuth()
-  const isReadOnly = user?.role === 'event_user'
+  const isReadOnly = false
   const [file, setFile] = useState(null)
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState(null)

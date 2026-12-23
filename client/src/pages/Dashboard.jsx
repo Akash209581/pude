@@ -1247,6 +1247,7 @@ function Dashboard({ isPublic = false }) {
             events={calendarEvents}
             onEventsUpdated={refreshCalendarEvents}
             isAdmin={!isPublic && user?.role === 'admin'}
+            canAddEvent={!isPublic && user?.role === 'event_user'}
             isPublic={isPublic}
             initialYear={calendarInit.year}
             initialMonth={calendarInit.month}

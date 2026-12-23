@@ -8,6 +8,7 @@ function FullScreenEventsCalendar({
   events,
   onEventsUpdated,
   isAdmin = false,
+  canAddEvent = false,
   isPublic = false,
   initialYear,
   initialMonth,
@@ -35,6 +36,7 @@ function FullScreenEventsCalendar({
           events={events}
           onEventsUpdated={onEventsUpdated}
           isAdmin={isAdmin}
+          canAddEvent={canAddEvent}
           isPublic={isPublic}
           initialYear={initialYear}
           initialMonth={initialMonth}

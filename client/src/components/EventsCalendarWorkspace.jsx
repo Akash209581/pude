@@ -67,6 +67,7 @@ function EventsCalendarWorkspace({
   events = [],
   onEventsUpdated,
   isAdmin = false,
+  canAddEvent = false,
   isPublic = false,
   initialYear,
   initialMonth,
@@ -422,29 +423,29 @@ function EventsCalendarWorkspace({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {(isAdmin || canAddEvent) && (
+            <button
+              type="button"
+              onClick={() => openAddForm(selectedDate)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition cursor-pointer"
+            >
+              <CalendarPlus size={15} />
+              <span>Add Event Date</span>
+            </button>
+          )}
           {isAdmin && (
-            <>
-              <button
-                type="button"
-                onClick={() => openAddForm(selectedDate)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition cursor-pointer"
-              >
-                <CalendarPlus size={15} />
-                <span>Add Event Date</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setUploadFile(null)
-                  setUploadResult(null)
-                  setShowUploadModal(true)
-                }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 dark:text-emerald-200 px-3.5 py-2 text-xs sm:text-sm font-bold transition cursor-pointer"
-              >
-                <FileSpreadsheet size={15} />
-                <span>Upload Excel / CSV</span>
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={() => {
+                setUploadFile(null)
+                setUploadResult(null)
+                setShowUploadModal(true)
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 dark:text-emerald-200 px-3.5 py-2 text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              <FileSpreadsheet size={15} />
+              <span>Upload Excel / CSV</span>
+            </button>
           )}
 
           {isFullScreenModal && onClose && (
@@ -725,7 +726,7 @@ function EventsCalendarWorkspace({
                   </p>
                 </div>
 
-                {isAdmin && (
+                {(isAdmin || canAddEvent) && (
                   <button
                     type="button"
                     onClick={() => openAddForm(selectedDate)}
@@ -1041,7 +1042,7 @@ function EventsCalendarWorkspace({
       </div>
 
       {/* Admin Add / Edit Event Date Modal */}
-      {isAdmin && showEventForm && (
+      {(isAdmin || canAddEvent) && showEventForm && (
         <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">

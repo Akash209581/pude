@@ -33,6 +33,7 @@ function EventCalendar() {
         events={events}
         onEventsUpdated={loadCalendarEvents}
         isAdmin={user?.role === 'admin'}
+        canAddEvent={user?.role === 'event_user'}
         isFullScreenModal={false}
       />
     </div>
